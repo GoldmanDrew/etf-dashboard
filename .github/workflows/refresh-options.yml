@@ -1,4 +1,4 @@
-name: Refresh Options Every 5m
+name: Refresh Options (shard A)
 
 on:
   schedule:
@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: "options-refresh"
-  cancel-in-progress: true
+  group: "options-refresh-a"
+  cancel-in-progress: false
 
 jobs:
   refresh-options:
@@ -53,9 +53,9 @@ jobs:
           APLZ_CHAIN_STRIKE_BAND_UP_PCT: "2.50"
           POLYGON_CHAIN_MONEYNESS_MODE: "atm_otm"
           POLYGON_DROP_NULL_QUOTES: "0"
-          OPTIONS_REFRESH_SLEEP_MS: "300"
-          OPTIONS_SYMBOLS_PER_RUN: "16"
-          OPTIONS_SHARD_COUNT: "12"
+          OPTIONS_REFRESH_SLEEP_MS: "150"
+          OPTIONS_SYMBOLS_PER_RUN: "20"
+          OPTIONS_SHARD_COUNT: "6"
           OPTIONS_SHARD_INTERVAL_MINUTES: "3"
           OPTIONS_STALE_AFTER_MINUTES: "120"
           OPTIONS_ONLY_BUCKET3: "1"
@@ -84,7 +84,7 @@ jobs:
       - name: Commit data if changed
         run: |
           BRANCH="${GITHUB_REF_NAME:-main}"
-          FILES="data/options_cache.json data/vrp_live.json data/yieldboost_put_spreads_latest.json"
+          FILES="data/options_cache.json data/vrp_live.json data/vrp_health.json data/yieldboost_put_spreads_latest.json data/yieldboost_options_target.json"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ${FILES}
