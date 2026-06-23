@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sync ETF metrics / Stats-tab plumbing from magis-capital-partners/etf-dashboard main
+# Sync ETF metrics / Stats-tab plumbing from GoldmanDrew/etf-dashboard main
 # into a local execution-repo clone (no push — you commit from your machine).
 #
 # Usage:
@@ -7,12 +7,12 @@
 #   ./scripts/sync_metrics_to_execution_repo.sh /path/to/execution-repo
 #
 # Or from anywhere (downloads this script's siblings from raw GitHub; set
-# GITHUB_TOKEN first because the upstream repo is private):
-#   curl -H "Authorization: Bearer $GITHUB_TOKEN" -fsSL "https://raw.githubusercontent.com/magis-capital-partners/etf-dashboard/main/scripts/sync_metrics_to_execution_repo.sh" | bash -s -- /path/to/execution-repo
+# GITHUB_TOKEN is optional and only needed if you hit unauthenticated rate limits):
+#   curl -fsSL "https://raw.githubusercontent.com/GoldmanDrew/etf-dashboard/main/scripts/sync_metrics_to_execution_repo.sh" | bash -s -- /path/to/execution-repo
 #
 set -euo pipefail
 
-UPSTREAM="${ETF_DASHBOARD_UPSTREAM:-magis-capital-partners/etf-dashboard}"
+UPSTREAM="${ETF_DASHBOARD_UPSTREAM:-GoldmanDrew/etf-dashboard}"
 BRANCH="${ETF_DASHBOARD_BRANCH:-main}"
 RAW="https://raw.githubusercontent.com/${UPSTREAM}/${BRANCH}"
 AUTH_ARGS=()
