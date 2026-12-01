@@ -1,25 +1,25 @@
 {
-  "as_of": "2026-11-28T04:36:07.050356Z",
+  "as_of": "2026-12-01T11:37:53.984596Z",
   "program_phase": "v2_shipped_monitoring",
   "milestones": [
     {
       "id": "l0_replay_positives_20",
       "description": "Enough L0 catastrophic spikes for stable eval",
-      "current": 82,
+      "current": 78,
       "target": 20,
       "status": "done"
     },
     {
       "id": "l2_replay_positives_100",
       "description": "L2 relative-stress label positives for model dev gates",
-      "current": 2525,
+      "current": 2534,
       "target": 100,
       "status": "done"
     },
     {
       "id": "live_prediction_days_60",
       "description": "Daily prediction archive depth",
-      "current": 148,
+      "current": 149,
       "target": 60,
       "status": "done"
     },
@@ -33,7 +33,7 @@
     {
       "id": "l2_elevated_band_hit_rate",
       "description": "Calibrated elevated tier realized rate > 0",
-      "current": 0.199315,
+      "current": 0.192,
       "target": 0.05,
       "status": "done"
     },
@@ -54,7 +54,7 @@
     {
       "id": "live_elevated_hit_rate_60d",
       "description": "Rolling 60d elevated/high tier L2 realized rate",
-      "current": 0.159016,
+      "current": 0.180602,
       "target": 0.05,
       "status": "done"
     }
@@ -66,22 +66,22 @@
     "trader_headline_label": "L0"
   },
   "model_comparison": {
-    "v1_l0_auroc": 0.945156,
-    "v2_l2_auroc": 0.796943,
-    "v2_auroc_delta": -0.148213,
-    "v1_l0_positives": 82,
-    "v2_l2_positives": 2525,
-    "v2_ece": 0.009308,
-    "v2_elevated_realized": 0.199315,
+    "v1_l0_auroc": 0.975725,
+    "v2_l2_auroc": 0.796771,
+    "v2_auroc_delta": -0.178954,
+    "v1_l0_positives": 78,
+    "v2_l2_positives": 2534,
+    "v2_ece": 0.009087,
+    "v2_elevated_realized": 0.192,
     "recommendation": "Continue monitoring v2; v1 remains primary until v2 AUROC stable."
   },
   "live_track": {
-    "n_rows": 61123,
+    "n_rows": 61296,
     "positives": 50,
-    "prediction_snapshot_days": 148
+    "prediction_snapshot_days": 149
   },
   "forecast_lane": {
-    "n_symbols": 589,
+    "n_symbols": 652,
     "method": "boosting_drift_lightgbm",
     "registry_winner": "boosting"
   },
@@ -89,13 +89,13 @@
   "live_calibration_monitor": {
     "status": "ok",
     "window_days": 60,
-    "as_of": "2026-11-28",
-    "cutoff_date": "2026-09-29",
-    "n_rows": 21527,
-    "n_elevated_tier": 1821,
-    "n_elevated_strict": 610,
-    "elevated_tier_hit_rate": 0.129599,
-    "elevated_strict_hit_rate": 0.159016,
+    "as_of": "2026-12-01",
+    "cutoff_date": "2026-10-02",
+    "n_rows": 20404,
+    "n_elevated_tier": 1767,
+    "n_elevated_strict": 598,
+    "elevated_tier_hit_rate": 0.134692,
+    "elevated_strict_hit_rate": 0.180602,
     "elevated_floor": 0.05,
     "alert": null,
     "label_column": "y_spike_l2"
@@ -105,8 +105,8 @@
   ],
   "findings_summary": {
     "best_estimate_borrow": "Combine (1) current borrow level, (2) v2 calibrated L2 stress score for spike risk, and (3) delta_borrow_5d_p50 OLS forecast for directional drift. Level/momentum features explain ~5% of forward borrow change; spike L0 remains too rare for calibrated probabilities.",
-    "spike_headline": "L0 catastrophic spikes: 82 in 94993 replay rows \u2014 use rank/decile, not raw P\u226530%.",
-    "stress_headline": "L2 relative stress: 2525 events \u2014 v2+calibration for watch/elevated/high tiers.",
+    "spike_headline": "L0 catastrophic spikes: 78 in 95959 replay rows \u2014 use rank/decile, not raw P\u226530%.",
+    "stress_headline": "L2 relative stress: 2534 events \u2014 v2+calibration for watch/elevated/high tiers.",
     "forecast_headline": "Positive delta_borrow_5d_p50 means expected increase in annual borrow fee over the next 5 IBKR/git observations. Low R\u00b2 (~5%) \u2014 use as directional stress, not point forecast.",
     "model_choice": "Continue monitoring v2; v1 remains primary until v2 AUROC stable."
   }
