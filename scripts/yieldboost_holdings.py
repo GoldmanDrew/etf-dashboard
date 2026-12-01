@@ -382,7 +382,11 @@ def resolve_sleeve_ticker(
 def load_sleeve_by_yb_from_screener(
     csv_path: Path | str | None = None,
 ) -> dict[str, str]:
-    """YieldBOOST income ETF -> 2x sleeve when the underlying has exactly one letf row."""
+    """YieldBOOST income ETF -> 2x sleeve when the underlying has exactly one letf row.
+
+    YIELDBOOST_SLEEVE_OVERRIDES always win, including when the underlying has
+    more than one letf (HMYY -> HIMZ until the Dec 11, 2026 last trading day).
+    """
     path = Path(csv_path) if csv_path else DEFAULT_SCREENER_CSV
     if not path.exists():
         return {}
@@ -407,6 +411,9 @@ def load_sleeve_by_yb_from_screener(
         matches = sorted(letf_df[letf_df["Underlying"] == und]["ETF"].unique().tolist())
         if len(matches) == 1:
             out[yb] = matches[0]
+    from yieldboost_fof_constants import YIELDBOOST_SLEEVE_OVERRIDES
+    for yb, sleeve in YIELDBOOST_SLEEVE_OVERRIDES.items():
+        out[str(yb).upper()] = str(sleeve).upper()
     return out
 
 
