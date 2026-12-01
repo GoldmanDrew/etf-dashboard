@@ -705,3 +705,111 @@ def test_issuer_press_granite_lineup_emits_delistings(monkeypatch):
     assert {e.ticker for e in events if e.type == "delisting"} == {"BULX", "ETRL", "MSDD"}
     assert {e.execution_date for e in events if e.type == "delisting"} == {"2026-06-18"}
     assert all(e.source == "issuer_press" for e in events)
+
+def _issuer_item(ticker="AIL", published="2026-11-23T00:00:00+00:00", title="GraniteShares launches AIL"):
+    return {
+        "id": f"issuer:graniteshares:graniteshares-launches-ail:{published[:10]}:{ticker}",
+        "tickers": [ticker],
+        "category": "listing",
+        "confidence": 0.78,
+        "published_utc": published,
+        "title": title,
+        "summary": title,
+        "url": "https://graniteshares.com/press/graniteshares-launches-ail-and-ans/",
+        "publisher": "GraniteShares",
+        "image_url": None,
+        "linked_event_id": None,
+        "bucket": "bucket_1_high_delta",
+        "match_tier": "explicit",
+        "source_count": 1,
+        "source_publishers": ["GraniteShares"],
+    }
+
+
+def _gnews_item():
+    return {
+        "id": "gnews:example-listing:2026-11-23:ANDD",
+        "tickers": ["ANDD"],
+        "category": "listing",
+        "confidence": 0.78,
+        "published_utc": "2026-11-23T09:00:00+00:00",
+        "title": "ANDD now trading",
+        "summary": "ANDD now trading",
+        "url": "https://example.com/gnews",
+        "publisher": "TradingView",
+        "image_url": None,
+        "linked_event_id": None,
+        "bucket": "bucket_4_edge",
+        "match_tier": "explicit",
+        "source_count": 1,
+        "source_publishers": ["TradingView"],
+    }
+
+
+def test_empty_issuer_fetch_carries_forward_prior_news(tmp_path, caplog):
+    prior = {
+        "build_time": "2026-11-30T08:43:57+00:00",
+        "window_days": 60,
+        "items": [_issuer_item(), _gnews_item()],
+    }
+    path = tmp_path / "etf_news.json"
+    path.write_text(__import__("json").dumps(prior), encoding="utf-8")
+    now = datetime(2026, 12, 1, tzinfo=UTC)
+
+    carried = mod.carry_forward_issuer_news([], prior_path=path, now=now, window_days=60)
+
+    assert len(carried) == 1
+    assert carried[0].id.startswith("issuer:graniteshares:")
+    assert carried[0].tickers == ["AIL"]
+    assert "carrying forward 1 prior issuer news items" in caplog.text
+
+
+def test_successful_issuer_fetch_replaces_prior_news(tmp_path, caplog):
+    prior = {
+        "build_time": "2026-11-30T08:43:57+00:00",
+        "window_days": 60,
+        "items": [_issuer_item(title="old launch")],
+    }
+    path = tmp_path / "etf_news.json"
+    path.write_text(__import__("json").dumps(prior), encoding="utf-8")
+    fresh = [
+        mod.NewsItem(
+            id="issuer:graniteshares:fresh-launch:2026-12-01:FCEL",
+            tickers=["FCEL"],
+            category="listing",
+            confidence=0.8,
+            published_utc="2026-12-01T00:00:00+00:00",
+            title="Fresh issuer launch",
+            publisher="GraniteShares",
+        )
+    ]
+
+    result = mod.carry_forward_issuer_news(fresh, prior_path=path, now=datetime(2026, 12, 1, tzinfo=UTC))
+
+    assert result == fresh
+    assert result[0].title == "Fresh issuer launch"
+    assert "carrying forward" not in caplog.text
+
+
+def test_issuer_carry_forward_drops_items_outside_window(tmp_path):
+    prior = {
+        "build_time": "2026-12-01T00:00:00+00:00",
+        "window_days": 60,
+        "items": [
+            _issuer_item(published="2026-09-01T00:00:00+00:00", title="too old"),
+            _issuer_item(ticker="ANS", published="2026-11-20T00:00:00+00:00", title="still in window"),
+        ],
+    }
+    path = tmp_path / "etf_news.json"
+    path.write_text(__import__("json").dumps(prior), encoding="utf-8")
+
+    carried = mod.carry_forward_issuer_news(
+        [],
+        prior_path=path,
+        now=datetime(2026, 12, 1, tzinfo=UTC),
+        window_days=60,
+    )
+
+    assert [item.tickers for item in carried] == [["ANS"]]
+    assert carried[0].title == "still in window"
+

@@ -44,7 +44,11 @@ Pipeline phases:
                                collapse duplicate headlines
     persist                 -- write corporate_actions.json, etf_news.json,
                                polygon_ticker_events_cache.json,
-                               ticker_alias_map.json
+                               ticker_alias_map.json.
+                               If the issuer-press fetch errors or returns no
+                               items, persist reuses prior issuer-sourced
+                               headlines from etf_news.json still inside the
+                               60-day window, so a 404 cannot wipe them.
 
 Run manually::
 
@@ -74,7 +78,7 @@ import re
 import time
 from collections import deque
 from collections.abc import Iterable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urljoin
@@ -2487,6 +2491,117 @@ def phase_6_issuer_press(
     return all_events, all_news
 
 
+
+def _news_item_from_mapping(raw: object) -> NewsItem | None:
+    """Build a NewsItem from a previously persisted dict, ignoring unknown keys."""
+    if not isinstance(raw, dict):
+        return None
+    news_id = raw.get("id")
+    if not news_id:
+        return None
+    allowed = {f.name for f in fields(NewsItem)}
+    payload = {k: v for k, v in raw.items() if k in allowed}
+    try:
+        return NewsItem(**payload)
+    except TypeError:
+        return None
+
+
+def is_issuer_news_item(item: NewsItem | dict) -> bool:
+    """Issuer-direct headlines use a stable ``issuer:<name>:...`` id prefix."""
+    if isinstance(item, NewsItem):
+        news_id = item.id
+    elif isinstance(item, dict):
+        news_id = item.get("id") or ""
+    else:
+        return False
+    return str(news_id).startswith("issuer:")
+
+
+def _published_within_window(
+    published_utc: str | None,
+    *,
+    now: datetime,
+    window_days: int,
+) -> bool:
+    if not published_utc:
+        return True
+    try:
+        dt = datetime.fromisoformat(str(published_utc).replace("Z", "+00:00"))
+    except ValueError:
+        return True
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=UTC)
+    return dt >= now.astimezone(UTC) - timedelta(days=window_days)
+
+
+def load_prior_issuer_news(
+    path: Path | None = None,
+    *,
+    now: datetime | None = None,
+    window_days: int | None = None,
+) -> list[NewsItem]:
+    """Load issuer-sourced items from a previously written ``etf_news.json``."""
+    path = OUT_NEWS if path is None else path
+    window_days = NEWS_WINDOW_DAYS if window_days is None else window_days
+    now = datetime.now(UTC) if now is None else now
+    if not path.exists():
+        return []
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        LOGGER.warning("could not read prior news file %s: %s", path, e)
+        return []
+    raw_items = payload.get("items") if isinstance(payload, dict) else payload
+    if not isinstance(raw_items, list):
+        return []
+    out: list[NewsItem] = []
+    for raw in raw_items:
+        if not is_issuer_news_item(raw):
+            continue
+        published = raw.get("published_utc") if isinstance(raw, dict) else None
+        if not _published_within_window(published, now=now, window_days=window_days):
+            continue
+        item = _news_item_from_mapping(raw)
+        if item is not None:
+            out.append(item)
+    return out
+
+
+def carry_forward_issuer_news(
+    fetched: list[NewsItem],
+    prior_path: Path | None = None,
+    *,
+    now: datetime | None = None,
+    window_days: int | None = None,
+) -> list[NewsItem]:
+    """Reuse last-good issuer headlines when the live issuer fetch is empty.
+
+    A successful fetch that returns items is used as-is.  An error or a
+    zero-item result (HTTP 404, empty JSON-LD, skipped phase) falls back to
+    issuer items already in ``etf_news.json``, still filtered by the normal
+    news window.
+    """
+    if fetched:
+        return list(fetched)
+    window_days = NEWS_WINDOW_DAYS if window_days is None else window_days
+    prior = load_prior_issuer_news(prior_path, now=now, window_days=window_days)
+    if prior:
+        LOGGER.warning(
+            "issuer-press returned 0 items; carrying forward %d prior issuer "
+            "news items within %dd window",
+            len(prior),
+            window_days,
+        )
+    else:
+        LOGGER.warning(
+            "issuer-press returned 0 items and no prior issuer news within "
+            "the %dd window to carry forward",
+            window_days,
+        )
+    return prior
+
+
 # ---------------------------------------------------------------------------
 # Merge / dedupe
 # ---------------------------------------------------------------------------
@@ -2940,6 +3055,11 @@ def main() -> None:
     except RateLimitExceeded as e:
         aborted_reason = str(e)
         LOGGER.error("Ingest aborted due to rate-limit wall: %s", e)
+
+    # A failed or empty issuer-press fetch must not wipe last-good issuer
+    # headlines from the News tab.  Fresh items replace; zero items carry
+    # forward still-in-window issuer rows from the previous etf_news.json.
+    issuer_items = carry_forward_issuer_news(issuer_items)
 
     # Delistings are immutable once confirmed — always merge in prior records so
     # that a ticker which fell out of Polygon's top-page `active=false` window
