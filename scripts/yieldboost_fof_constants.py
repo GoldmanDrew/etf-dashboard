@@ -35,6 +35,13 @@ YIELDBOOST_CHILD_TO_UNDERLYING: dict[str, str] = {
 
 YIELDBOOST_CHILD_TICKERS: frozenset[str] = frozenset(YIELDBOOST_CHILD_TO_UNDERLYING.keys())
 
+# Temporary sleeve map when unique-underlying auto-map is ambiguous.
+# HMYY writes puts only on HIMZ (Nov 23, 2026 holdings); HIMC also tracks HIMS.
+# Remove after HMYY's last trading day, Dec 11, 2026 (liquidation ~Dec 14).
+YIELDBOOST_SLEEVE_OVERRIDES: dict[str, str] = {
+    "HMYY": "HIMZ",
+}
+
 FOF_HOLDINGS_LATEST_JSON = "data/yieldboost_fof_holdings_latest.json"
 FOF_HOLDINGS_HISTORY_JSON = "data/yieldboost_fof_holdings_history.json"
 
