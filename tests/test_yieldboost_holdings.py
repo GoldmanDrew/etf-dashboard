@@ -420,9 +420,10 @@ def test_load_yieldboost_target_strikes_by_sleeve():
 
 
 def test_load_sleeve_by_yb_from_screener_unique_underlyings():
-    screener = Path(__file__).resolve().parents[1] / "data" / "etf_screened_today.csv"
-    if not screener.exists():
-        pytest.skip("screener csv not present")
+    # Frozen snapshot: one HIMS letf_long (HIMZ), one SPY letf (SPXL),
+    # and two AMD letfs so AMYY stays unmapped. The live screener can grow
+    # a second HIMS row (HIMC) and would otherwise fail this uniqueness test.
+    screener = Path(__file__).resolve().parent / "fixtures" / "screener_unique_underlyings.csv"
     mapping = load_sleeve_by_yb_from_screener(screener)
     assert mapping.get("HMYY") == "HIMZ"
     assert mapping.get("YSPY") == "SPXL"
