@@ -430,6 +430,17 @@ def test_load_sleeve_by_yb_from_screener_unique_underlyings():
     assert "AMYY" not in mapping  # AMD has multiple letfs; root picks AMDL
 
 
+def test_load_sleeve_by_yb_from_screener_hmyy_override_when_hims_ambiguous():
+    # Live screener has both HIMZ and HIMC as HIMS letf_long, so unique-map
+    # leaves HMYY unmapped. The explicit override keeps HMYY -> HIMZ until
+    # HMYY's last trading day, Dec 11, 2026.
+    screener = Path(__file__).resolve().parent / "fixtures" / "screener_ambiguous_hims.csv"
+    mapping = load_sleeve_by_yb_from_screener(screener)
+    assert mapping.get("HMYY") == "HIMZ"
+    assert mapping.get("YSPY") == "SPXL"
+    assert "AMYY" not in mapping
+
+
 def test_format_occ_ticker_amzz():
     occ = format_occ_ticker("AMZZ", date(2026, 5, 22), "P", 34.86)
     assert occ == "AMZZ260522P00034860"
