@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02T16:39:12.724136Z",
+  "as_of": "2026-12-02T18:45:35.788153Z",
   "label": {
     "name": "production",
     "description": "future_max > max(1.0, 3*med60, p99_180) and jump > 0.25",
@@ -19,7 +19,7 @@
     "start": "2026-03-02",
     "end": "2026-11-27",
     "rows": 103009,
-    "positives": 2569
+    "positives": 2570
   },
   "metrics": {
     "replay": {
@@ -234,38 +234,38 @@
       "source": "replay_l2",
       "status": "ok",
       "n_rows": 103009,
-      "positive_rate": 0.02494,
-      "positives": 2569,
-      "brier_score": 0.023348,
-      "brier_skill_score": 0.039886,
-      "log_loss": 0.115111,
-      "auroc": 0.79845,
-      "pr_auc": 0.125259,
-      "lift_top_decile": 4.69493,
-      "capture_rate_p_ge_0p10": 0.251849,
+      "positive_rate": 0.024949,
+      "positives": 2570,
+      "brier_score": 0.023357,
+      "brier_skill_score": 0.039878,
+      "log_loss": 0.115136,
+      "auroc": 0.798431,
+      "pr_auc": 0.125181,
+      "lift_top_decile": 4.696041,
+      "capture_rate_p_ge_0p10": 0.25214,
       "precision_at_k": {
-        "precision_at_5": 0.178243,
-        "precision_at_10": 0.172803,
-        "precision_at_20": 0.151674
+        "precision_at_5": 0.174895,
+        "precision_at_10": 0.171967,
+        "precision_at_20": 0.150209
       },
       "calibration_bins": [
         {
           "bin": 0,
           "count": 99783,
-          "avg_pred": 0.011771,
+          "avg_pred": 0.011768,
           "realized_rate": 0.019262
         },
         {
           "bin": 1,
-          "count": 2451,
-          "avg_pred": 0.139119,
-          "realized_rate": 0.186047
+          "count": 2452,
+          "avg_pred": 0.139117,
+          "realized_rate": 0.186786
         },
         {
           "bin": 2,
-          "count": 634,
-          "avg_pred": 0.249632,
-          "realized_rate": 0.255521
+          "count": 633,
+          "avg_pred": 0.24963,
+          "realized_rate": 0.254344
         },
         {
           "bin": 3,
@@ -292,14 +292,14 @@
           "realized_rate": 0.466667
         }
       ],
-      "ece": 0.009101,
+      "ece": 0.009115,
       "mce": 0.541514,
       "calibration_by_band": [
         {
           "band": "elevated",
           "count": 3105,
-          "avg_pred": 0.161432,
-          "realized_rate": 0.199034
+          "avg_pred": 0.161395,
+          "realized_rate": 0.199356
         },
         {
           "band": "high",
@@ -310,11 +310,11 @@
         {
           "band": "low",
           "count": 99763,
-          "avg_pred": 0.011753,
+          "avg_pred": 0.011751,
           "realized_rate": 0.019266
         }
       ],
-      "precision_at_10_lift_vs_base": 6.9289
+      "precision_at_10_lift_vs_base": 6.8927
     },
     "live_predictions": {
       "source": "live_predictions",
@@ -421,7 +421,7 @@
       "precision_at_10_lift_vs_base": 35.6564
     },
     "production_rollup": {
-      "build_time": "2026-12-02T16:35:44.073539Z",
+      "build_time": "2026-12-02T18:38:56.782747Z",
       "n_rows": 50000,
       "brier_score": 0.001416,
       "log_loss": 0.026429,
@@ -536,12 +536,12 @@
   },
   "model_comparison": {
     "v1_l0_auroc": 0.975499,
-    "v2_l2_auroc": 0.79845,
-    "v2_auroc_delta": -0.177049,
+    "v2_l2_auroc": 0.798431,
+    "v2_auroc_delta": -0.177068,
     "v1_l0_positives": 79,
-    "v2_l2_positives": 2569,
-    "v2_ece": 0.009101,
-    "v2_elevated_realized": 0.199034,
+    "v2_l2_positives": 2570,
+    "v2_ece": 0.009115,
+    "v2_elevated_realized": 0.199356,
     "recommendation": "Continue monitoring v2; v1 remains primary until v2 AUROC stable."
   },
   "label_grid_summary": {
@@ -555,11 +555,11 @@
     },
     "L2": {
       "panel_rows": 103408,
-      "positives": 2580
+      "positives": 2581
     },
     "L3": {
       "panel_rows": 103408,
-      "positives": 3579
+      "positives": 3580
     }
   },
   "recent_high_risk": [
@@ -789,7 +789,7 @@
       "pred_date": "2026-11-27",
       "symbol": "AEHG",
       "y_spike": 1,
-      "p_calibrated": 0.047833,
+      "p_calibrated": 0.047679,
       "alert_tier": "low",
       "borrow_current": 0.174439,
       "utilization_proxy": 0.8857,
@@ -809,7 +809,7 @@
       "pred_date": "2026-11-27",
       "symbol": "ASTY",
       "y_spike": 1,
-      "p_calibrated": 0.102506,
+      "p_calibrated": 0.101595,
       "alert_tier": "watch",
       "borrow_current": 0.200122,
       "utilization_proxy": 0.9875,
@@ -839,7 +839,7 @@
       "pred_date": "2026-11-27",
       "symbol": "CBRG",
       "y_spike": 1,
-      "p_calibrated": 0.047833,
+      "p_calibrated": 0.047679,
       "alert_tier": "low",
       "borrow_current": 0.103372,
       "utilization_proxy": 0.9999,
@@ -849,7 +849,7 @@
       "pred_date": "2026-11-27",
       "symbol": "CIFG",
       "y_spike": 1,
-      "p_calibrated": 0.102506,
+      "p_calibrated": 0.101595,
       "alert_tier": "watch",
       "borrow_current": 0.101466,
       "utilization_proxy": 0.9884,
@@ -859,7 +859,7 @@
       "pred_date": "2026-11-27",
       "symbol": "EOSU",
       "y_spike": 1,
-      "p_calibrated": 0.152682,
+      "p_calibrated": 0.153265,
       "alert_tier": "elevated",
       "borrow_current": 0.232788,
       "utilization_proxy": 0.9875,
@@ -869,7 +869,7 @@
       "pred_date": "2026-11-27",
       "symbol": "FPSX",
       "y_spike": 1,
-      "p_calibrated": 0.152682,
+      "p_calibrated": 0.153265,
       "alert_tier": "elevated",
       "borrow_current": 0.331061,
       "utilization_proxy": 0.9788,
@@ -879,7 +879,7 @@
       "pred_date": "2026-11-27",
       "symbol": "GOGL",
       "y_spike": 1,
-      "p_calibrated": 0.003258,
+      "p_calibrated": 0.003257,
       "alert_tier": "low",
       "borrow_current": 0.146552,
       "utilization_proxy": 0.9999,
@@ -889,7 +889,7 @@
       "pred_date": "2026-11-27",
       "symbol": "IRE",
       "y_spike": 1,
-      "p_calibrated": 0.152682,
+      "p_calibrated": 0.153265,
       "alert_tier": "elevated",
       "borrow_current": 0.18548,
       "utilization_proxy": 0.9633,
@@ -899,7 +899,7 @@
       "pred_date": "2026-11-27",
       "symbol": "IREG",
       "y_spike": 1,
-      "p_calibrated": 0.03246,
+      "p_calibrated": 0.032446,
       "alert_tier": "low",
       "borrow_current": 0.086755,
       "utilization_proxy": 0.9969,
@@ -909,7 +909,7 @@
       "pred_date": "2026-11-27",
       "symbol": "LUNL",
       "y_spike": 1,
-      "p_calibrated": 0.047833,
+      "p_calibrated": 0.047679,
       "alert_tier": "low",
       "borrow_current": 0.289148,
       "utilization_proxy": 0.9509,
@@ -919,7 +919,7 @@
       "pred_date": "2026-11-27",
       "symbol": "ONDG",
       "y_spike": 1,
-      "p_calibrated": 0.070024,
+      "p_calibrated": 0.070585,
       "alert_tier": "watch",
       "borrow_current": 0.134637,
       "utilization_proxy": 0.9871,
@@ -929,7 +929,7 @@
       "pred_date": "2026-11-27",
       "symbol": "OPEX",
       "y_spike": 1,
-      "p_calibrated": 0.152682,
+      "p_calibrated": 0.153265,
       "alert_tier": "elevated",
       "borrow_current": 0.288021,
       "utilization_proxy": 0.989,
@@ -939,7 +939,7 @@
       "pred_date": "2026-11-27",
       "symbol": "QSU",
       "y_spike": 1,
-      "p_calibrated": 0.03246,
+      "p_calibrated": 0.032446,
       "alert_tier": "low",
       "borrow_current": 0.346099,
       "utilization_proxy": 0.994,
@@ -949,7 +949,7 @@
       "pred_date": "2026-11-27",
       "symbol": "SKDD",
       "y_spike": 1,
-      "p_calibrated": 0.152682,
+      "p_calibrated": 0.153265,
       "alert_tier": "elevated",
       "borrow_current": 0.952416,
       "utilization_proxy": 0.8276,
@@ -959,7 +959,7 @@
       "pred_date": "2026-11-27",
       "symbol": "SMUP",
       "y_spike": 1,
-      "p_calibrated": 0.152682,
+      "p_calibrated": 0.153265,
       "alert_tier": "elevated",
       "borrow_current": 0.193573,
       "utilization_proxy": 0.9193,
@@ -969,7 +969,7 @@
       "pred_date": "2026-11-27",
       "symbol": "SNDC",
       "y_spike": 1,
-      "p_calibrated": 0.070024,
+      "p_calibrated": 0.070585,
       "alert_tier": "watch",
       "borrow_current": 0.248902,
       "utilization_proxy": 0.9778,
@@ -977,9 +977,19 @@
     },
     {
       "pred_date": "2026-11-27",
+      "symbol": "SPCG",
+      "y_spike": 1,
+      "p_calibrated": 0.101595,
+      "alert_tier": "watch",
+      "borrow_current": 0.767137,
+      "utilization_proxy": 0.9673,
+      "flagged_before": true
+    },
+    {
+      "pred_date": "2026-11-27",
       "symbol": "TQQY",
       "y_spike": 1,
-      "p_calibrated": 0.102506,
+      "p_calibrated": 0.101595,
       "alert_tier": "watch",
       "borrow_current": 1.116134,
       "utilization_proxy": 0.9634,
@@ -989,7 +999,7 @@
       "pred_date": "2026-11-27",
       "symbol": "UMAL",
       "y_spike": 1,
-      "p_calibrated": 0.03246,
+      "p_calibrated": 0.032446,
       "alert_tier": "low",
       "borrow_current": 0.212201,
       "utilization_proxy": 0.9817,
@@ -999,7 +1009,7 @@
       "pred_date": "2026-11-27",
       "symbol": "USGG",
       "y_spike": 1,
-      "p_calibrated": 0.152682,
+      "p_calibrated": 0.153265,
       "alert_tier": "elevated",
       "borrow_current": 0.316926,
       "utilization_proxy": 0.9427,
@@ -1009,21 +1019,11 @@
       "pred_date": "2026-11-27",
       "symbol": "UUUG",
       "y_spike": 1,
-      "p_calibrated": 0.047833,
+      "p_calibrated": 0.047679,
       "alert_tier": "low",
       "borrow_current": 0.103043,
       "utilization_proxy": 0.9704,
       "flagged_before": false
-    },
-    {
-      "pred_date": "2026-11-27",
-      "symbol": "VELL",
-      "y_spike": 1,
-      "p_calibrated": 0.251852,
-      "alert_tier": "high",
-      "borrow_current": 0.52774,
-      "utilization_proxy": 0.9488,
-      "flagged_before": true
     }
   ],
   "borrow_forecast": {
@@ -1040,7 +1040,7 @@
   "findings_summary": {
     "best_estimate_borrow": "Combine (1) current borrow level, (2) v2 calibrated L2 stress score for spike risk, and (3) delta_borrow_5d_p50 OLS forecast for directional drift. Level/momentum features explain ~5% of forward borrow change; spike L0 remains too rare for calibrated probabilities.",
     "spike_headline": "L0 catastrophic spikes: 79 in 96616 replay rows \u2014 use rank/decile, not raw P\u226530%.",
-    "stress_headline": "L2 relative stress: 2569 events \u2014 v2+calibration for watch/elevated/high tiers.",
+    "stress_headline": "L2 relative stress: 2570 events \u2014 v2+calibration for watch/elevated/high tiers.",
     "forecast_headline": "Positive delta_borrow_5d_p50 means expected increase in annual borrow fee over the next 5 IBKR/git observations. Low R\u00b2 (~5%) \u2014 use as directional stress, not point forecast.",
     "model_choice": "Continue monitoring v2; v1 remains primary until v2 AUROC stable."
   },
@@ -1050,56 +1050,56 @@
       {
         "feature": "borrow_current",
         "target": "y_spike_5",
-        "rank_corr": 0.094226,
-        "abs_rank_corr": 0.094226
+        "rank_corr": 0.094116,
+        "abs_rank_corr": 0.094116
       },
       {
         "feature": "borrow_vol10",
         "target": "y_spike_5",
-        "rank_corr": 0.089564,
-        "abs_rank_corr": 0.089564
+        "rank_corr": 0.09002,
+        "abs_rank_corr": 0.09002
       },
       {
         "feature": "borrow_z60",
         "target": "y_spike_5",
-        "rank_corr": 0.067582,
-        "abs_rank_corr": 0.067582
+        "rank_corr": 0.065691,
+        "abs_rank_corr": 0.065691
       },
       {
         "feature": "forecast_vol_underlying_annual",
         "target": "y_spike_5",
-        "rank_corr": 0.057581,
-        "abs_rank_corr": 0.057581
+        "rank_corr": 0.058234,
+        "abs_rank_corr": 0.058234
       },
       {
         "feature": "borrow_pctile_60",
         "target": "y_spike_5",
-        "rank_corr": 0.050651,
-        "abs_rank_corr": 0.050651
+        "rank_corr": 0.050563,
+        "abs_rank_corr": 0.050563
       },
       {
         "feature": "log_aum",
         "target": "y_spike_5",
-        "rank_corr": -0.045794,
-        "abs_rank_corr": 0.045794
+        "rank_corr": -0.0465,
+        "abs_rank_corr": 0.0465
       },
       {
         "feature": "gross_decay_annual",
         "target": "y_spike_5",
-        "rank_corr": 0.042955,
-        "abs_rank_corr": 0.042955
+        "rank_corr": 0.044372,
+        "abs_rank_corr": 0.044372
       },
       {
         "feature": "net_edge_p50",
         "target": "y_spike_5",
-        "rank_corr": 0.028215,
-        "abs_rank_corr": 0.028215
+        "rank_corr": 0.028988,
+        "abs_rank_corr": 0.028988
       }
     ],
     "study_summary": {
-      "build_time": "2026-12-01T22:26:27.952726Z",
-      "panel_rows": 120688,
-      "panel_symbols": 652,
+      "build_time": "2026-12-02T16:40:52.447982Z",
+      "panel_rows": 121489,
+      "panel_symbols": 653,
       "recommended_v2_features": [
         "borrow_current",
         "borrow_vol10",
@@ -1109,126 +1109,126 @@
         "log_aum",
         "gross_decay_annual",
         "net_edge_p50",
-        "shares_drop5",
         "rebalance_pct_adv",
+        "shares_drop5",
         "borrow_slope5",
-        "peer_shares_drop3_mean",
         "turnover_20d",
-        "shares_drop3",
+        "peer_shares_drop3_mean",
         "prem_disc_bps",
         "shares_available",
+        "shares_drop3",
         "avail_to_adv",
         "peer_shares_avail_sum",
         "utilization_proxy",
         "tradable_float_shares"
       ],
-      "guidance_for_spike_model": "Use recommended_v2_features for logistic_v2 candidate set. Prioritize supply (utilization_proxy, shares_drop3) and peer_borrow_z_mean when re-running borrow_spike_eval; keep L0 labels and out-of-time splits. Best ablation block: full_plus_screener (AUROC 0.9481).",
+      "guidance_for_spike_model": "Use recommended_v2_features for logistic_v2 candidate set. Prioritize supply (utilization_proxy, shares_drop3) and peer_borrow_z_mean when re-running borrow_spike_eval; keep L0 labels and out-of-time splits. Best ablation block: full_plus_screener (AUROC 0.9482).",
       "key_findings": [
         "Top rank-corr predictors at h=5: borrow_vol10, borrow_current, forecast_vol_underlying_annual."
       ],
       "best_block_ablation": "full_plus_screener",
       "block_auroc_lifts": {
-        "supply_vs_borrow_only": -0.007938,
-        "peer_vs_borrow_only": -0.010544,
-        "full_vs_borrow_only": 0.002928
+        "supply_vs_borrow_only": -0.007998,
+        "peer_vs_borrow_only": -0.010315,
+        "full_vs_borrow_only": 0.001054
       },
       "top_predictors_h5": [
         {
           "feature": "borrow_vol10",
-          "mean_abs_rank_corr": 0.135414
+          "mean_abs_rank_corr": 0.135047
         },
         {
           "feature": "borrow_current",
-          "mean_abs_rank_corr": 0.128548
+          "mean_abs_rank_corr": 0.127954
         },
         {
           "feature": "forecast_vol_underlying_annual",
-          "mean_abs_rank_corr": 0.08927
+          "mean_abs_rank_corr": 0.089465
         },
         {
           "feature": "gross_decay_annual",
-          "mean_abs_rank_corr": 0.085826
+          "mean_abs_rank_corr": 0.086263
         },
         {
           "feature": "log_aum",
-          "mean_abs_rank_corr": 0.074142
+          "mean_abs_rank_corr": 0.074172
         },
         {
           "feature": "avail_to_adv",
-          "mean_abs_rank_corr": 0.066052
+          "mean_abs_rank_corr": 0.066043
         },
         {
           "feature": "turnover_20d",
-          "mean_abs_rank_corr": 0.064554
+          "mean_abs_rank_corr": 0.064409
         },
         {
           "feature": "shares_available",
-          "mean_abs_rank_corr": 0.063402
+          "mean_abs_rank_corr": 0.063364
         }
       ]
     },
     "feature_importance": {
-      "build_time": "2026-12-01T22:26:22.695432Z",
+      "build_time": "2026-12-02T16:40:50.314102Z",
       "target": "y_spike_5",
       "split": "out_of_time_80_20",
       "blocks": {
         "borrow_only": {
           "status": "ok",
-          "auroc": 0.94517,
-          "precision_at_10": 0.098077,
-          "precision_lift_vs_base": 98.6082,
-          "test_positives": 89
+          "auroc": 0.947132,
+          "precision_at_10": 0.101923,
+          "precision_lift_vs_base": 103.2651,
+          "test_positives": 92
         },
         "borrow_plus_supply": {
           "status": "ok",
-          "auroc": 0.937232,
-          "precision_at_10": 0.101923,
-          "precision_lift_vs_base": 102.4752,
-          "auroc_delta_vs_borrow_only": -0.007938,
-          "test_positives": 89
+          "auroc": 0.939134,
+          "precision_at_10": 0.105769,
+          "precision_lift_vs_base": 107.1619,
+          "auroc_delta_vs_borrow_only": -0.007998,
+          "test_positives": 92
         },
         "borrow_plus_scale": {
           "status": "ok",
-          "auroc": 0.940469,
-          "precision_at_10": 0.096154,
-          "precision_lift_vs_base": 96.6747,
-          "auroc_delta_vs_borrow_only": -0.004701,
-          "test_positives": 89
+          "auroc": 0.942364,
+          "precision_at_10": 0.1,
+          "precision_lift_vs_base": 101.3167,
+          "auroc_delta_vs_borrow_only": -0.004768,
+          "test_positives": 92
         },
         "borrow_plus_float": {
           "status": "ok",
-          "auroc": 0.935076,
-          "precision_at_10": 0.096154,
-          "precision_lift_vs_base": 96.6747,
-          "auroc_delta_vs_borrow_only": -0.010094,
-          "test_positives": 89
+          "auroc": 0.937304,
+          "precision_at_10": 0.1,
+          "precision_lift_vs_base": 101.3167,
+          "auroc_delta_vs_borrow_only": -0.009828,
+          "test_positives": 92
         },
         "borrow_plus_peer": {
           "status": "ok",
-          "auroc": 0.934626,
-          "precision_at_10": 0.098077,
-          "precision_lift_vs_base": 98.6082,
-          "auroc_delta_vs_borrow_only": -0.010544,
-          "test_positives": 89
+          "auroc": 0.936817,
+          "precision_at_10": 0.101923,
+          "precision_lift_vs_base": 103.2651,
+          "auroc_delta_vs_borrow_only": -0.010315,
+          "test_positives": 92
         },
         "full_plus_screener": {
           "status": "ok",
-          "auroc": 0.948098,
-          "precision_at_10": 0.101923,
-          "precision_lift_vs_base": 102.4752,
-          "auroc_delta_vs_borrow_only": 0.002929,
-          "test_positives": 89
+          "auroc": 0.948186,
+          "precision_at_10": 0.103846,
+          "precision_lift_vs_base": 105.2135,
+          "auroc_delta_vs_borrow_only": 0.001054,
+          "test_positives": 92
         },
         "logistic_v1_reference": {
           "status": "ok",
-          "auroc": 0.938718,
-          "precision_at_10": 0.094231
+          "auroc": 0.940713,
+          "precision_at_10": 0.098077
         }
       }
     }
   },
   "borrow_model_eval": {
-    "build_time": "2026-12-02T16:38:54.856867Z",
+    "build_time": "2026-12-02T18:45:02.476423Z",
     "models": {
       "logistic_v1_l0": {
         "source": "replay",
@@ -1338,38 +1338,38 @@
         "source": "replay",
         "status": "ok",
         "n_rows": 103009,
-        "positive_rate": 0.02494,
-        "positives": 2569,
-        "brier_score": 0.023348,
-        "brier_skill_score": 0.039886,
-        "log_loss": 0.115111,
-        "auroc": 0.79845,
-        "pr_auc": 0.125259,
-        "lift_top_decile": 4.69493,
-        "capture_rate_p_ge_0p10": 0.251849,
+        "positive_rate": 0.024949,
+        "positives": 2570,
+        "brier_score": 0.023357,
+        "brier_skill_score": 0.039878,
+        "log_loss": 0.115136,
+        "auroc": 0.798431,
+        "pr_auc": 0.125181,
+        "lift_top_decile": 4.696041,
+        "capture_rate_p_ge_0p10": 0.25214,
         "precision_at_k": {
-          "precision_at_5": 0.178243,
-          "precision_at_10": 0.172803,
-          "precision_at_20": 0.151674
+          "precision_at_5": 0.174895,
+          "precision_at_10": 0.171967,
+          "precision_at_20": 0.150209
         },
         "calibration_bins": [
           {
             "bin": 0,
             "count": 99783,
-            "avg_pred": 0.011771,
+            "avg_pred": 0.011768,
             "realized_rate": 0.019262
           },
           {
             "bin": 1,
-            "count": 2451,
-            "avg_pred": 0.139119,
-            "realized_rate": 0.186047
+            "count": 2452,
+            "avg_pred": 0.139117,
+            "realized_rate": 0.186786
           },
           {
             "bin": 2,
-            "count": 634,
-            "avg_pred": 0.249632,
-            "realized_rate": 0.255521
+            "count": 633,
+            "avg_pred": 0.24963,
+            "realized_rate": 0.254344
           },
           {
             "bin": 3,
@@ -1396,14 +1396,14 @@
             "realized_rate": 0.466667
           }
         ],
-        "ece": 0.009101,
+        "ece": 0.009115,
         "mce": 0.541514,
         "calibration_by_band": [
           {
             "band": "elevated",
             "count": 3105,
-            "avg_pred": 0.161432,
-            "realized_rate": 0.199034
+            "avg_pred": 0.161395,
+            "realized_rate": 0.199356
           },
           {
             "band": "high",
@@ -1414,121 +1414,121 @@
           {
             "band": "low",
             "count": 99763,
-            "avg_pred": 0.011753,
+            "avg_pred": 0.011751,
             "realized_rate": 0.019266
           }
         ],
-        "precision_at_10_lift_vs_base": 6.9289
+        "precision_at_10_lift_vs_base": 6.8927
       },
       "boosting_l2": {
         "source": "replay",
         "status": "ok",
         "n_rows": 104916,
-        "positive_rate": 0.024705,
-        "positives": 2592,
-        "brier_score": 0.023008,
-        "brier_skill_score": 0.045113,
-        "log_loss": 0.22276,
-        "auroc": 0.770103,
-        "pr_auc": 0.165311,
-        "lift_top_decile": 5.345999,
-        "capture_rate_p_ge_0p10": 0.358025,
+        "positive_rate": 0.024715,
+        "positives": 2593,
+        "brier_score": 0.02292,
+        "brier_skill_score": 0.049136,
+        "log_loss": 0.2257,
+        "auroc": 0.767448,
+        "pr_auc": 0.168882,
+        "lift_top_decile": 5.166148,
+        "capture_rate_p_ge_0p10": 0.360201,
         "precision_at_k": {
-          "precision_at_5": 0.231325,
-          "precision_at_10": 0.215663,
-          "precision_at_20": 0.174297
+          "precision_at_5": 0.232129,
+          "precision_at_10": 0.216466,
+          "precision_at_20": 0.174699
         },
         "calibration_bins": [
           {
             "bin": 0,
-            "count": 100738,
-            "avg_pred": 0.002329,
-            "realized_rate": 0.016518
+            "count": 100790,
+            "avg_pred": 0.002334,
+            "realized_rate": 0.01646
           },
           {
             "bin": 1,
-            "count": 1586,
-            "avg_pred": 0.138782,
-            "realized_rate": 0.148802
+            "count": 1550,
+            "avg_pred": 0.139345,
+            "realized_rate": 0.147097
           },
           {
             "bin": 2,
-            "count": 963,
-            "avg_pred": 0.253101,
-            "realized_rate": 0.213915
+            "count": 957,
+            "avg_pred": 0.251382,
+            "realized_rate": 0.221526
           },
           {
             "bin": 3,
-            "count": 756,
-            "avg_pred": 0.357,
-            "realized_rate": 0.287037
+            "count": 702,
+            "avg_pred": 0.358675,
+            "realized_rate": 0.292023
           },
           {
             "bin": 4,
-            "count": 277,
-            "avg_pred": 0.452496,
-            "realized_rate": 0.238267
+            "count": 387,
+            "avg_pred": 0.441558,
+            "realized_rate": 0.24031
           },
           {
             "bin": 5,
-            "count": 273,
-            "avg_pred": 0.531243,
-            "realized_rate": 0.29304
+            "count": 212,
+            "avg_pred": 0.545962,
+            "realized_rate": 0.306604
           },
           {
             "bin": 6,
-            "count": 197,
-            "avg_pred": 0.640741,
-            "realized_rate": 0.380711
+            "count": 193,
+            "avg_pred": 0.653657,
+            "realized_rate": 0.435233
           },
           {
             "bin": 7,
-            "count": 61,
-            "avg_pred": 0.726991,
-            "realized_rate": 0.442623
+            "count": 41,
+            "avg_pred": 0.739987,
+            "realized_rate": 0.414634
           },
           {
             "bin": 8,
-            "count": 19,
-            "avg_pred": 0.842238,
-            "realized_rate": 0.368421
+            "count": 37,
+            "avg_pred": 0.82656,
+            "realized_rate": 0.459459
           },
           {
             "bin": 9,
-            "count": 46,
-            "avg_pred": 0.986746,
-            "realized_rate": 0.304348
+            "count": 47,
+            "avg_pred": 0.986175,
+            "realized_rate": 0.276596
           }
         ],
-        "ece": 0.016863,
-        "mce": 0.682398,
+        "ece": 0.016606,
+        "mce": 0.709579,
         "calibration_by_band": [
           {
             "band": "elevated",
-            "count": 2549,
-            "avg_pred": 0.181971,
-            "realized_rate": 0.173401
+            "count": 2507,
+            "avg_pred": 0.182113,
+            "realized_rate": 0.175509
           },
           {
             "band": "high",
-            "count": 1629,
-            "avg_pred": 0.47405,
-            "realized_rate": 0.298343
+            "count": 1619,
+            "avg_pred": 0.476742,
+            "realized_rate": 0.305127
           },
           {
             "band": "low",
-            "count": 100738,
-            "avg_pred": 0.002329,
-            "realized_rate": 0.016518
+            "count": 100790,
+            "avg_pred": 0.002334,
+            "realized_rate": 0.01646
           }
         ],
-        "precision_at_10_lift_vs_base": 8.7294
+        "precision_at_10_lift_vs_base": 8.7585
       },
       "boosting_drift": {
         "status": "ok",
-        "mae": 0.028599,
-        "rmse": 0.11714,
-        "r2": 0.109759,
+        "mae": 0.0286,
+        "rmse": 0.117144,
+        "r2": 0.109701,
         "n": 104916
       }
     },
@@ -1560,27 +1560,27 @@
         "primary_eval_label": "L2",
         "spike_production": "logistic_v2"
       },
-      "build_time": "2026-12-02T16:38:44.777987Z",
+      "build_time": "2026-12-02T18:44:44.840648Z",
       "boosting": {
         "backend": "lightgbm",
         "spike_replay": {
           "status": "ok",
           "n_rows": 104916,
-          "positives": 2592,
-          "positive_rate": 0.024705,
-          "precision_at_10": 0.215663,
-          "precision_at_10_lift": 8.7293
+          "positives": 2593,
+          "positive_rate": 0.024715,
+          "precision_at_10": 0.216466,
+          "precision_at_10_lift": 8.7585
         },
         "drift_replay": {
           "status": "ok",
-          "mae": 0.028599,
-          "rmse": 0.11714,
-          "r2": 0.109759,
+          "mae": 0.0286,
+          "rmse": 0.117144,
+          "r2": 0.109701,
           "n": 104916,
           "full_panel": {
-            "mae": 0.025797,
-            "rmse": 0.102171,
-            "r2": 0.322986,
+            "mae": 0.025816,
+            "rmse": 0.10233,
+            "r2": 0.32087,
             "n": 105201
           }
         },
@@ -1601,8 +1601,8 @@
       "primary_drift_metric": "MAE / R\u00b2 on delta_borrow_5",
       "policy": "v2_spike_boosting_drift",
       "drift_gate_pass": true,
-      "v2_precision_at_10": 0.172803,
-      "boosting_precision_at_10": 0.215663
+      "v2_precision_at_10": 0.171967,
+      "boosting_precision_at_10": 0.216466
     }
   },
   "borrow_model_registry": {
@@ -1628,27 +1628,27 @@
       "primary_eval_label": "L2",
       "spike_production": "logistic_v2"
     },
-    "build_time": "2026-12-02T16:38:44.777987Z",
+    "build_time": "2026-12-02T18:44:44.840648Z",
     "boosting": {
       "backend": "lightgbm",
       "spike_replay": {
         "status": "ok",
         "n_rows": 104916,
-        "positives": 2592,
-        "positive_rate": 0.024705,
-        "precision_at_10": 0.215663,
-        "precision_at_10_lift": 8.7293
+        "positives": 2593,
+        "positive_rate": 0.024715,
+        "precision_at_10": 0.216466,
+        "precision_at_10_lift": 8.7585
       },
       "drift_replay": {
         "status": "ok",
-        "mae": 0.028599,
-        "rmse": 0.11714,
-        "r2": 0.109759,
+        "mae": 0.0286,
+        "rmse": 0.117144,
+        "r2": 0.109701,
         "n": 104916,
         "full_panel": {
-          "mae": 0.025797,
-          "rmse": 0.102171,
-          "r2": 0.322986,
+          "mae": 0.025816,
+          "rmse": 0.10233,
+          "r2": 0.32087,
           "n": 105201
         }
       },
