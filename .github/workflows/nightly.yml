@@ -97,12 +97,16 @@ jobs:
     needs: resolve-slot
     if: needs.resolve-slot.outputs.run == 'true'
     runs-on: ubuntu-latest
-    # Compute-only budget (ingest + repairs + build_data). Deploy runs in its own
-    # isolated job so a slow/queued Pages deploy can never consume this budget.
+    # Ingest, repairs, hard published-data gates, and the full dashboard build.
+    # Commit and Pages-deploy the dashboard as soon as that build succeeds;
+    # Bucket 4 / VRP / borrow / audits run in the research job and must not
+    # block publish. On 2026-12-02 a research timeout cancelled this job after
+    # a successful build and left the site on stale data.
     timeout-minutes: 350
     outputs:
       metrics_changed: ${{ steps.commit_metrics.outputs.changed }}
       dashboard_changed: ${{ steps.commit_dashboard.outputs.changed }}
+      dashboard_built: ${{ steps.build_data.outcome }}
     env:
       POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY || secrets.POLYGON_IO_API_KEY }}
       TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
@@ -415,119 +419,10 @@ jobs:
           EOF
           cp "$src" data/autocallables.json
 
-      # Fail-closed for data/bucket4_*: this step does not publish a simulated
-      # fallback. An empty inverse sleeve (replay rows are only core_leveraged /
-      # yieldboost) keeps the last good export and does not fail the job — that
-      # result is stable and was reddening every nightly. Any other export
-      # failure still fails the step; the job is failed again after the commit
-      # so that error stays visible. Deploy does not require a green job.
-      - name: Build Bucket 4 inverse-decay backtest artifact
-        id: b4_export
-        if: steps.build_data.outcome == 'success'
-        continue-on-error: true
-        env:
-          LS_ALGO_ROOT: ${{ github.workspace }}/ls-algo
-        run: |
-          # The nightly run is before the US session. Replay only through the
-          # last completed weekday; do not publish an intraday/partial ledger.
-          RUN_DATE="$(python - <<'PY'
-          from datetime import datetime, timedelta, timezone
-          day = datetime.now(timezone.utc).date() - timedelta(days=1)
-          while day.weekday() >= 5:
-              day -= timedelta(days=1)
-          print(day.isoformat())
-          PY
-          )"
-          LOG="${RUNNER_TEMP}/b4_export.log"
-          set +e
-          python ls-algo/scripts/export_b4_dashboard.py --run-production --run-date "$RUN_DATE" --start 2026-02-27 >"$LOG" 2>&1
-          code=$?
-          set -e
-          cat "$LOG"
-          if [ "$code" -ne 0 ]; then
-            if grep -q "contains no Bucket 4 rows" "$LOG"; then
-              echo "::warning::Production replay has no inverse_decay_bucket4 rows. Keeping the last good Bucket 4 export."
-              exit 0
-            fi
-            exit "$code"
-          fi
-          python scripts/build_bucket4_backtest.py --mode production --max-age-days 4
 
-      - name: Bucket 4 Layer A twin unit tests
-        if: steps.build_data.outcome == 'success'
-        continue-on-error: true
-        run: python -m pytest tests/test_b4_layer_a_parity.py -q
-
-      - name: Bucket 4 research nest audit (fail-closed)
-        if: steps.build_data.outcome == 'success'
-        run: python scripts/audit_b4_inception_paths.py --fail-on-missing-nests
-
-      - name: Bucket 4 inception path audit (soft)
-        if: steps.build_data.outcome == 'success'
-        continue-on-error: true
-        run: python scripts/audit_b4_inception_paths.py --fail-on-inception-fail
-
-      - name: Refresh YieldBOOST VRP (sleeves + Tradier OCC)
-        if: steps.build_data.outcome == 'success'
-        continue-on-error: true
-        env:
-          YIELDBOOST_OPTIONS_MAX_SYMBOLS: "40"
-          OPTIONS_SYMBOLS_PER_RUN: "40"
-          OPTIONS_SHARD_COUNT: "1"
-          OPTIONS_ACCUMULATE_CACHE: "1"
-          OPTIONS_INCLUDE_YIELDBOOST: "1"
-          OPTIONS_ONLY_BUCKET3: "0"
-          POLYGON_MAX_REQUESTS_PER_MINUTE: "25"
-          POLYGON_MAX_TOTAL_REQUESTS: "120"
-          TRADIER_MAX_TOTAL_REQUESTS: "500"
-          TRADIER_CHAIN_MAX_TOTAL_REQUESTS: "400"
-          TRADIER_CHAIN_SYMBOLS: "MSTU,MULL,TECL,TSLL"
-          YIELDBOOST_OCC_QUOTES_MAX_REQUESTS: "32"
-        run: python scripts/build_data.py --yieldboost-vrp-only
-
-      - name: Score borrow spike predictions
-        if: steps.build_data.outcome == 'success'
-        continue-on-error: true
-        run: python scripts/score_borrow_spikes.py --rescore-all
-
-      - name: Replay borrow spike model (v1 L0 + v2 L2)
-        if: steps.build_data.outcome == 'success'
-        continue-on-error: true
-        run: python scripts/borrow_spike_pipeline.py --skip-scorer
-
-      - name: Borrow spike accuracy gate (L2)
-        if: steps.build_data.outcome == 'success'
-        continue-on-error: true
-        run: python scripts/analyze_borrow_spike_accuracy.py --fail-below-floor
-
-      - name: Build borrow predictor panel
-        if: steps.build_data.outcome == 'success'
-        continue-on-error: true
-        run: python scripts/build_borrow_predictor_panel.py
-
-      - name: Analyze borrow predictors
-        if: steps.build_data.outcome == 'success'
-        continue-on-error: true
-        run: python scripts/analyze_borrow_predictors.py --fail-if-no-panel
-
-      - name: Split TR quality audit
-        if: steps.build_data.outcome == 'success'
-        run: python scripts/audit_split_tr_quality.py --strict-bucket-1 --audit-underlying-cliffs
-
-      - name: Dashboard data quality audit
-        if: steps.build_data.outcome == 'success'
-        continue-on-error: true
-        run: python scripts/audit_dashboard_data_quality.py --report "${{ runner.temp }}/dashboard_audit.json"
-
-      - name: Upload dashboard audit artifact
-        if: always()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: dashboard-audit-${{ github.run_id }}
-          path: ${{ runner.temp }}/dashboard_audit.json
-          if-no-files-found: ignore
-
+      # Publish first: commit dashboard artifacts before Bucket 4 / VRP /
+      # borrow / audits. Those research steps used to run before this commit,
+      # so a later timeout discarded a finished build.
       - name: Commit dashboard build artifacts
         if: steps.build_data.outcome == 'success'
         id: commit_dashboard
@@ -573,15 +468,217 @@ jobs:
             data/autocallables.json
           commit_message: "${{ needs.resolve-slot.outputs.monday_catchup == 'true' && 'chore: monday dashboard catch-up build' || 'chore: nightly dashboard build' }}"
 
+  # Long-running research (Bucket 4 backtest, YieldBOOST VRP, borrow spike,
+  # quality audits). This job needs the nightly build so it can use committed
+  # data, but deploy does not need this job: a failure or timeout here must
+  # not skip Pages after a successful dashboard commit.
+  research:
+    needs: [resolve-slot, nightly]
+    if: needs.nightly.result == 'success' && needs.nightly.outputs.dashboard_built == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY || secrets.POLYGON_IO_API_KEY }}
+      TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.LS_ALGO_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+          lfs: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-research.txt
+
+      - name: Pull latest main
+        run: git pull --ff-only origin main
+
+      - name: Checkout ls-algo (Bucket 4 backtests)
+        uses: actions/checkout@v4
+        with:
+          repository: GoldmanDrew/ls-algo
+          ref: main
+          path: ls-algo
+          token: ${{ secrets.LS_ALGO_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Install ls-algo deps (Bucket 4)
+        run: pip install -r ls-algo/requirements.txt -r requirements-research.txt
+
+      # Fail-closed for data/bucket4_*: this step does not publish a simulated
+      # fallback. An empty inverse sleeve (replay rows are only core_leveraged /
+      # yieldboost) keeps the last good export and does not fail the job — that
+      # result is stable and was reddening every nightly. Any other export
+      # failure still fails the step; the research job is failed again after
+      # the research commit so that error stays visible. Pages deploy does
+      # not wait on this job.
+      - name: Build Bucket 4 inverse-decay backtest artifact
+        id: b4_export
+        continue-on-error: true
+        env:
+          LS_ALGO_ROOT: ${{ github.workspace }}/ls-algo
+        run: |
+          # The nightly run is before the US session. Replay only through the
+          # last completed weekday; do not publish an intraday/partial ledger.
+          RUN_DATE="$(python - <<'PY'
+          from datetime import datetime, timedelta, timezone
+          day = datetime.now(timezone.utc).date() - timedelta(days=1)
+          while day.weekday() >= 5:
+              day -= timedelta(days=1)
+          print(day.isoformat())
+          PY
+          )"
+          LOG="${RUNNER_TEMP}/b4_export.log"
+          set +e
+          python ls-algo/scripts/export_b4_dashboard.py --run-production --run-date "$RUN_DATE" --start 2026-02-27 >"$LOG" 2>&1
+          code=$?
+          set -e
+          cat "$LOG"
+          if [ "$code" -ne 0 ]; then
+            if grep -q "contains no Bucket 4 rows" "$LOG"; then
+              echo "::warning::Production replay has no inverse_decay_bucket4 rows. Keeping the last good Bucket 4 export."
+              exit 0
+            fi
+            exit "$code"
+          fi
+          python scripts/build_bucket4_backtest.py --mode production --max-age-days 4
+
+      - name: Bucket 4 Layer A twin unit tests
+        continue-on-error: true
+        run: python -m pytest tests/test_b4_layer_a_parity.py -q
+
+      - name: Commit Bucket 4 backtest artifacts
+        if: always() && steps.b4_export.outcome != 'skipped'
+        uses: ./.github/actions/commit-data
+        with:
+          files: >-
+            data/bucket4_backtest.json
+            data/bucket4_backtest_state.json
+            data/bucket4_backtest_policy_hash.txt
+            data/bucket4_pairs
+          commit_message: "${{ needs.resolve-slot.outputs.monday_catchup == 'true' && 'chore: monday Bucket 4 backtest' || 'chore: nightly Bucket 4 backtest' }}"
+
+      - name: Bucket 4 research nest audit (fail-closed)
+        run: python scripts/audit_b4_inception_paths.py --fail-on-missing-nests
+
+      - name: Bucket 4 inception path audit (soft)
+        continue-on-error: true
+        run: python scripts/audit_b4_inception_paths.py --fail-on-inception-fail
+
+      - name: Refresh YieldBOOST VRP (sleeves + Tradier OCC)
+        continue-on-error: true
+        env:
+          YIELDBOOST_OPTIONS_MAX_SYMBOLS: "40"
+          OPTIONS_SYMBOLS_PER_RUN: "40"
+          OPTIONS_SHARD_COUNT: "1"
+          OPTIONS_ACCUMULATE_CACHE: "1"
+          OPTIONS_INCLUDE_YIELDBOOST: "1"
+          OPTIONS_ONLY_BUCKET3: "0"
+          POLYGON_MAX_REQUESTS_PER_MINUTE: "25"
+          POLYGON_MAX_TOTAL_REQUESTS: "120"
+          TRADIER_MAX_TOTAL_REQUESTS: "500"
+          TRADIER_CHAIN_MAX_TOTAL_REQUESTS: "400"
+          TRADIER_CHAIN_SYMBOLS: "MSTU,MULL,TECL,TSLL"
+          YIELDBOOST_OCC_QUOTES_MAX_REQUESTS: "32"
+        run: python scripts/build_data.py --yieldboost-vrp-only
+
+      - name: Score borrow spike predictions
+        continue-on-error: true
+        run: python scripts/score_borrow_spikes.py --rescore-all
+
+      - name: Replay borrow spike model (v1 L0 + v2 L2)
+        continue-on-error: true
+        run: python scripts/borrow_spike_pipeline.py --skip-scorer
+
+      - name: Borrow spike accuracy gate (L2)
+        continue-on-error: true
+        run: python scripts/analyze_borrow_spike_accuracy.py --fail-below-floor
+
+      - name: Build borrow predictor panel
+        continue-on-error: true
+        run: python scripts/build_borrow_predictor_panel.py
+
+      - name: Analyze borrow predictors
+        continue-on-error: true
+        run: python scripts/analyze_borrow_predictors.py --fail-if-no-panel
+
+      - name: Commit research artifacts
+        if: always()
+        uses: ./.github/actions/commit-data
+        with:
+          files: >-
+            data/dashboard_data.json
+            data/etf_screened_today.csv
+            data/borrow_history.json
+            data/borrow_spike_risk.json
+            data/borrow_spike_predictions
+            data/borrow_spike_realized.jsonl
+            data/borrow_spike_metrics.json
+            data/borrow_spike_replay_panel.parquet
+            data/borrow_spike_replay_l2_panel.parquet
+            data/borrow_spike_replay_summary.json
+            data/borrow_spike_eval.json
+            data/borrow_spike_tracking.json
+            data/borrow_forecast_latest.json
+            data/borrow_predictor_panel.parquet
+            data/borrow_predictor_panel_meta.json
+            data/borrow_predictor_leadlag.json
+            data/borrow_feature_importance.json
+            data/borrow_predictor_study_summary.json
+            data/options_cache.json
+            data/vol_shape_history.json
+            data/vrp_live.json
+            data/vrp_health.json
+            data/yieldboost_put_spreads_latest.json
+            data/yieldboost_options_target.json
+            data/event_calendar_known.json
+            data/event_calendar_inferred.json
+            data/event_calendar_combined.json
+            data/ci_state.json
+            data/product_taxonomy.json
+            data/fof_pipeline_report.json
+            data/earnings_seed_audit.json
+            data/bucket4_backtest.json
+            data/bucket4_backtest_state.json
+            data/bucket4_backtest_policy_hash.txt
+            data/bucket4_pairs
+            data/bucket5_insurance_backtest.json
+            data/autocallables.json
+          commit_message: "${{ needs.resolve-slot.outputs.monday_catchup == 'true' && 'chore: monday research artifacts' || 'chore: nightly research artifacts' }}"
+
+      - name: Split TR quality audit
+        run: python scripts/audit_split_tr_quality.py --strict-bucket-1 --audit-underlying-cliffs
+
+      - name: Dashboard data quality audit
+        continue-on-error: true
+        run: python scripts/audit_dashboard_data_quality.py --report "${{ runner.temp }}/dashboard_audit.json"
+
+      - name: Upload dashboard audit artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-audit-${{ github.run_id }}
+          path: ${{ runner.temp }}/dashboard_audit.json
+          if-no-files-found: ignore
+
       - name: Fail job if Bucket 4 export failed
         if: always() && steps.b4_export.outcome == 'failure'
         run: |
           echo "::error::Bucket 4 export failed. Dashboard artifacts were still committed when the build succeeded. Bucket 4 files stay on the last good export."
           exit 1
 
-  # Read-only, non-gating diagnostics run in parallel with the Pages deploy so
-  # they no longer sit on the critical path before publishing. Hard quality
-  # gates (Split TR + Dashboard data quality) stay inside the compute job.
+  # Read-only, non-gating diagnostics run in parallel with the Pages deploy
+  # after the dashboard commit. They do not wait on research, so a research
+  # timeout cannot skip them. Hard published-data gates (decay coverage,
+  # pair-leg alignment) stay in nightly before the dashboard build. Split TR
+  # and dashboard data quality now run in research and do not block publish.
   audits:
     needs: nightly
     if: needs.nightly.result == 'success'
@@ -626,12 +723,14 @@ jobs:
         continue-on-error: true
         run: ${{ matrix.run }}
 
-  # Isolated Pages deploy. Runs on its own runner/budget so a queued or
-  # superseded Pages deployment can never eat the compute job's time limit
-  # (the failure mode that timed out both nightly runs). The shared
-  # "pages-deploy" concurrency group serializes this against the hourly
-  # safety net + build-and-deploy so deployments never supersede each other,
-  # and fail-soft leaves the hourly net (deploy-pages-data.yml) as backstop.
+
+  # Isolated Pages deploy. Keyed off the nightly build+commit job only — a
+  # cancelled or failed research job must not skip Pages. Runs on its own
+  # runner/budget so a queued Pages deployment can never eat the compute
+  # job's time limit. The shared "pages-deploy" concurrency group serializes
+  # this against the hourly safety net + build-and-deploy, and fail-soft
+  # leaves the hourly net (deploy-pages-data.yml) as backstop for later
+  # research artifact commits.
   deploy:
     needs: nightly
     if: always() && needs.nightly.result != 'cancelled' && (needs.nightly.outputs.metrics_changed == '1' || needs.nightly.outputs.dashboard_changed == '1')
