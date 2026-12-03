@@ -1,28 +1,28 @@
 {
-  "build_time": "2026-12-02T18:55:11.168242Z",
+  "build_time": "2026-12-03T15:40:04.142070Z",
   "thresholds": {
     "max_underlying_hours": 48.0,
     "max_flow_stale_pct": 25.0
   },
   "options": {
-    "build_time": "2026-12-02T18:11:23.601967Z",
+    "build_time": "2026-12-03T13:29:54.957268Z",
     "yieldboost_targeted": true,
     "yieldboost_sleeves_only": false,
-    "yieldboost_underlyings_refreshed_count": 26,
-    "yieldboost_underlyings_prefetched_count": 26,
-    "yieldboost_underlyings_skipped_fresh_count": 0,
+    "yieldboost_underlyings_refreshed_count": 12,
+    "yieldboost_underlyings_prefetched_count": 12,
+    "yieldboost_underlyings_skipped_fresh_count": 14,
     "yieldboost_refresh_order_head": [
       "RGTX",
       "SMCX",
-      "RIOT",
+      "BABA",
       "AMZN",
-      "AMD",
       "HOOD",
-      "META",
-      "BABA"
+      "MARA",
+      "HIMS",
+      "CRCL"
     ],
     "monitored_symbols_count": 390,
-    "freshness_enforced_count": 53,
+    "freshness_enforced_count": 39,
     "cached_monitored_count": 381,
     "missing_monitored_symbols": [
       "TSLY",
@@ -37,20 +37,20 @@
     ],
     "stale_enforced_symbols": [],
     "pruned_unmonitored_count": null,
-    "oldest_symbol": "MSTU",
-    "oldest_symbol_age_minutes": 49,
-    "oldest_enforced_symbol": "MSTU",
-    "oldest_enforced_symbol_age_minutes": 49
+    "oldest_symbol": "AMD",
+    "oldest_symbol_age_minutes": 130,
+    "oldest_enforced_symbol": "AMD",
+    "oldest_enforced_symbol_age_minutes": 130
   },
   "vrp": {
-    "worst_underlying_symbol": "AMD",
-    "worst_underlying_options_age_minutes": 43,
+    "worst_underlying_symbol": "XBI",
+    "worst_underlying_options_age_minutes": 1288,
     "underlying_options_as_of_min": "2026-12-02T18:11:23.601967Z",
-    "iv_coverage_front_pct": 0.8889
+    "iv_coverage_front_pct": 0.9259
   },
   "flow": {
-    "latest_date": "2026-12-01",
-    "build_time": "2026-12-02T18:55:04.463648Z",
+    "latest_date": "2026-12-02",
+    "build_time": "2026-12-03T15:40:00.262911Z",
     "underlyings_total": 269,
     "underlyings_stale": 4,
     "underlyings_stale_pct": 1.49,
@@ -101,66 +101,70 @@
     ]
   },
   "metrics": {
-    "latest_date": "2026-12-01",
-    "latest_ok": 663,
-    "latest_stale_ok": 134,
+    "latest_date": "2026-12-02",
+    "latest_ok": 664,
+    "latest_stale_ok": 43,
     "latest_missing": 0,
     "latest_stale_by_kind": {
-      "issuer_lag": 83,
-      "proshares_fallback": 42,
+      "issuer_lag": 33,
       "market_backed_no_issuer_nav": 8,
-      "anchor_lag": 1
+      "anchor_lag": 2
     },
-    "flow_blockers_prior_stale": 43,
+    "flow_blockers_prior_stale": 2,
     "prem_disc": {
-      "rows_with_close": 676,
-      "rows_with_nav_and_close": 474,
-      "rows_suppressed_asof_mismatch": 202,
-      "median_prem_disc_bps": 12.671766425948775,
-      "lockstep_nav_close_count": 14,
-      "lockstep_nav_close_pct": 2.95,
+      "rows_with_close": 677,
+      "rows_with_nav_and_close": 633,
+      "rows_suppressed_asof_mismatch": 44,
+      "median_prem_disc_bps": 4.607415099302218,
+      "lockstep_nav_close_count": 42,
+      "lockstep_nav_close_pct": 6.64,
       "rex_nav_vs_implied_div_bps_gt5": 0,
       "rex_nav_vs_implied_div_bps_gt50": 0,
       "rex_nav_vs_implied_div_bps_max": null,
       "by_provider": {
         "yfinance": {
-          "rows": 179,
-          "median_prem_disc_bps": 322.16169163709446,
-          "lockstep_count": 1
+          "rows": 283,
+          "median_prem_disc_bps": 9.809613421152983,
+          "lockstep_count": 14
         },
         "tradr_axs": {
           "rows": 72,
-          "median_prem_disc_bps": -1.067025790113754,
-          "lockstep_count": 1
+          "median_prem_disc_bps": 1.1277631669453667,
+          "lockstep_count": 2
         },
         "granite_shares": {
           "rows": 84,
-          "median_prem_disc_bps": -1.6061400455032526,
-          "lockstep_count": 6
+          "median_prem_disc_bps": 8.291498105420706,
+          "lockstep_count": 5
         },
         "direxion": {
-          "rows": 35,
-          "median_prem_disc_bps": 7.516535874138722,
-          "lockstep_count": 1
+          "rows": 41,
+          "median_prem_disc_bps": -0.2152012002423589,
+          "lockstep_count": 2
         },
         "roundhill": {
           "rows": 24,
-          "median_prem_disc_bps": -1.3024635089938736,
-          "lockstep_count": 1
+          "median_prem_disc_bps": 6.232902581801969,
+          "lockstep_count": 4
         },
         "yieldmax": {
           "rows": 28,
-          "median_prem_disc_bps": 212.15479230095275,
-          "lockstep_count": 0
+          "median_prem_disc_bps": -0.00031462709907750097,
+          "lockstep_count": 5
+        },
+        "defiance": {
+          "rows": 50,
+          "median_prem_disc_bps": -10.560323235032788,
+          "lockstep_count": 6
         },
         "proshares": {
           "rows": 45,
-          "median_prem_disc_bps": 10.02586546862846,
+          "median_prem_disc_bps": -4.792241308386221,
           "lockstep_count": 0
         },
         "merged": {
-          "rows": 4,
-          "median_prem_disc_bps": 813.6311655971626,
+          "rows": 3,
+          "median_prem_disc_bps": 5.860575479924263,
           "lockstep_count": 1
         },
         "polygon": {
@@ -177,12 +181,12 @@
     }
   },
   "metrics_staleness": {
-    "global_max": "2026-12-01",
+    "global_max": "2026-12-02",
     "universe_stale": 0,
     "severe_tail_count": 0,
     "worst": [],
     "stale_tickers_sample": [],
-    "build_time": "2026-12-02T10:59:36.935280+00:00"
+    "build_time": "2026-12-03T15:28:46.807825+00:00"
   },
   "violations": [],
   "ok": true
