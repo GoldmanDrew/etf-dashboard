@@ -1,19 +1,66 @@
 {
   "schema_v": 1,
-  "build_time": "2026-12-08T02:12:48.934303Z",
-  "mode": "gate",
-  "task": "borrow",
-  "verdict": "pass",
+  "build_time": "2026-12-08T03:06:10.495516Z",
+  "mode": "sweep",
+  "task": null,
+  "verdict": "warn",
   "stats": {
-    "checked_files": 3,
+    "checked_files": 10,
     "block": 0,
     "quarantine": 0,
-    "warn": 0
+    "warn": 5
   },
   "checked": [
     "data/dashboard_data.json",
     "data/borrow_history.json",
-    "data/ci_state.json"
+    "data/options_cache.json",
+    "data/vrp_live.json",
+    "data/vrp_health.json",
+    "data/nav_forecasts/_latest.json",
+    "data/underlying_intraday_spot.json",
+    "data/underlying_intraday_volume.json",
+    "data/letf_rebalance_flows_intraday_latest.json",
+    "data/corporate_actions.json"
   ],
-  "findings": []
+  "findings": [
+    {
+      "severity": "warn",
+      "code": "stale_return_baseline_suppressed",
+      "artifact": "data/underlying_intraday_spot.json",
+      "detail": "945/951 symbols have no metrics row for the previous session 2026-12-03 (worst COPX 6d behind); their return was correctly withheld, but the metrics tail for them is not advancing",
+      "observed": 945
+    },
+    {
+      "severity": "warn",
+      "code": "artifact_stale",
+      "artifact": "data/nav_forecasts/_latest.json",
+      "detail": "build_time 2026-12-04T17:19:30.835930Z is 33.8 market-hours old (max 24h)",
+      "observed": 33.8,
+      "threshold": 24
+    },
+    {
+      "severity": "warn",
+      "code": "artifact_stale",
+      "artifact": "data/letf_rebalance_flows_intraday_latest.json",
+      "detail": "build_time 2026-11-27T15:18:06.857216Z is 155.8 market-hours old (max 24h)",
+      "observed": 155.8,
+      "threshold": 24
+    },
+    {
+      "severity": "warn",
+      "code": "artifact_stale",
+      "artifact": "data/options_cache.json",
+      "detail": "build_time 2026-12-06T01:22:32.675700Z is 49.7 market-hours old (max 26h)",
+      "observed": 49.7,
+      "threshold": 26
+    },
+    {
+      "severity": "warn",
+      "code": "artifact_stale",
+      "artifact": "data/vrp_live.json",
+      "detail": "build_time 2026-12-06T01:39:19.401062Z is 49.4 market-hours old (max 26h)",
+      "observed": 49.4,
+      "threshold": 26
+    }
+  ]
 }
