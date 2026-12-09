@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-08T08:34:41.844220Z",
+  "build_time": "2026-12-09T00:16:21.892305Z",
   "thresholds": {
     "max_underlying_hours": 48.0,
     "max_flow_stale_pct": 25.0
@@ -21,9 +21,9 @@
       "MU",
       "QQQ"
     ],
-    "monitored_symbols_count": 395,
+    "monitored_symbols_count": 392,
     "freshness_enforced_count": 53,
-    "cached_monitored_count": 386,
+    "cached_monitored_count": 383,
     "missing_monitored_symbols": [
       "TSLY",
       "UGLD",
@@ -38,111 +38,112 @@
     "stale_enforced_symbols": [],
     "pruned_unmonitored_count": null,
     "oldest_symbol": "NUGT",
-    "oldest_symbol_age_minutes": 45,
+    "oldest_symbol_age_minutes": 986,
     "oldest_enforced_symbol": "NUGT",
-    "oldest_enforced_symbol_age_minutes": 45
+    "oldest_enforced_symbol_age_minutes": 986
   },
   "vrp": {
     "worst_underlying_symbol": "AMD",
-    "worst_underlying_options_age_minutes": 39,
+    "worst_underlying_options_age_minutes": 980,
     "underlying_options_as_of_min": "2026-12-08T07:55:37.382329Z",
     "iv_coverage_front_pct": 0.8889
   },
   "flow": {
-    "latest_date": "2026-12-04",
-    "build_time": "2026-12-08T08:34:37.018059Z",
+    "latest_date": "2026-12-07",
+    "build_time": "2026-12-09T00:16:18.232505Z",
     "underlyings_total": 272,
-    "underlyings_stale": 1,
-    "underlyings_stale_pct": 0.37,
+    "underlyings_stale": 0,
+    "underlyings_stale_pct": 0.0,
     "underlyings_issuer_publish_lag": 0,
-    "underlyings_actionable_stale": 1,
-    "underlyings_actionable_stale_pct": 0.37,
-    "underlyings_stale_by_reason": {
-      "missing_metrics": 1
-    },
-    "fund_rows_on_latest_date": 673,
+    "underlyings_actionable_stale": 0,
+    "underlyings_actionable_stale_pct": 0.0,
+    "underlyings_stale_by_reason": {},
+    "fund_rows_on_latest_date": 676,
     "fund_quality_counts": {
       "income_overlay": 31,
+      "missing_leverage": 2,
       "missing_prior_aum": 8,
-      "ok": 560,
+      "ok": 561,
       "product_class:autocallable": 8,
       "product_class:passive_low_delta": 66
     },
     "stale_aum_by_prior_kind": {},
-    "top_stale_by_abs_net_moc": [
-      {
-        "underlying": "RCAT",
-        "date": "2026-11-27",
-        "abs_net_moc_dollars": 391524.56,
-        "reason": "missing_metrics"
-      }
-    ]
+    "top_stale_by_abs_net_moc": []
   },
   "metrics": {
-    "latest_date": "2026-12-04",
-    "latest_ok": 670,
-    "latest_stale_ok": 129,
+    "latest_date": "2026-12-07",
+    "latest_ok": 671,
+    "latest_stale_ok": 8,
     "latest_missing": 0,
     "latest_stale_by_kind": {
-      "issuer_lag": 117,
-      "market_backed_no_issuer_nav": 11,
+      "market_backed_no_issuer_nav": 7,
       "anchor_lag": 1
     },
     "flow_blockers_prior_stale": 1,
     "prem_disc": {
-      "rows_with_close": 681,
-      "rows_with_nav_and_close": 390,
-      "rows_suppressed_asof_mismatch": 291,
-      "median_prem_disc_bps": -0.028817468031399947,
-      "lockstep_nav_close_count": 28,
-      "lockstep_nav_close_pct": 7.18,
+      "rows_with_close": 682,
+      "rows_with_nav_and_close": 660,
+      "rows_suppressed_asof_mismatch": 22,
+      "median_prem_disc_bps": -1.2697160201923245,
+      "lockstep_nav_close_count": 47,
+      "lockstep_nav_close_pct": 7.12,
       "rex_nav_vs_implied_div_bps_gt5": 0,
       "rex_nav_vs_implied_div_bps_gt50": 0,
-      "rex_nav_vs_implied_div_bps_max": null,
+      "rex_nav_vs_implied_div_bps_max": 1.352899344554646e-12,
       "by_provider": {
         "yfinance": {
-          "rows": 162,
-          "median_prem_disc_bps": 0.8049075231168994,
-          "lockstep_count": 7
+          "rows": 281,
+          "median_prem_disc_bps": -0.4534433461985592,
+          "lockstep_count": 17
         },
         "tradr_axs": {
           "rows": 68,
-          "median_prem_disc_bps": -6.878840892016532,
-          "lockstep_count": 4
+          "median_prem_disc_bps": -9.383026488339858,
+          "lockstep_count": 0
+        },
+        "granite_shares": {
+          "rows": 84,
+          "median_prem_disc_bps": -3.632697632815217,
+          "lockstep_count": 1
         },
         "direxion": {
-          "rows": 19,
-          "median_prem_disc_bps": -14.248297257345216,
-          "lockstep_count": 0
+          "rows": 41,
+          "median_prem_disc_bps": -2.7957587180118573,
+          "lockstep_count": 2
         },
         "roundhill": {
           "rows": 24,
-          "median_prem_disc_bps": 2.8776185330818462,
+          "median_prem_disc_bps": -1.2147188699690616,
           "lockstep_count": 2
+        },
+        "rex_shares": {
+          "rows": 33,
+          "median_prem_disc_bps": 0.0,
+          "lockstep_count": 9
+        },
+        "yieldmax": {
+          "rows": 28,
+          "median_prem_disc_bps": -0.00026984296680000774,
+          "lockstep_count": 5
         },
         "defiance": {
           "rows": 49,
-          "median_prem_disc_bps": -0.0001869949641753781,
-          "lockstep_count": 10
-        },
-        "yieldmax": {
-          "rows": 19,
-          "median_prem_disc_bps": -99.00990099009866,
-          "lockstep_count": 0
+          "median_prem_disc_bps": -4.132010719992604,
+          "lockstep_count": 2
         },
         "proshares": {
           "rows": 45,
-          "median_prem_disc_bps": 2.4535192899129727,
+          "median_prem_disc_bps": -0.3619553649815795,
+          "lockstep_count": 5
+        },
+        "merged": {
+          "rows": 4,
+          "median_prem_disc_bps": -7.799207274202459,
           "lockstep_count": 1
         },
         "polygon": {
           "rows": 1,
           "median_prem_disc_bps": 0.00038083500191458036,
-          "lockstep_count": 1
-        },
-        "merged": {
-          "rows": 1,
-          "median_prem_disc_bps": 0.0,
           "lockstep_count": 1
         },
         "fof_child_synthetic": {
@@ -154,12 +155,12 @@
     }
   },
   "metrics_staleness": {
-    "global_max": "2026-12-04",
+    "global_max": "2026-12-07",
     "universe_stale": 0,
     "severe_tail_count": 0,
     "worst": [],
     "stale_tickers_sample": [],
-    "build_time": "2026-12-05T21:04:15.798274+00:00"
+    "build_time": "2026-12-09T00:05:01.227992+00:00"
   },
   "violations": [],
   "ok": true
