@@ -1,50 +1,19 @@
 {
   "schema_v": 1,
-  "build_time": "2026-12-10T10:54:15.879289Z",
-  "mode": "sweep",
-  "task": null,
-  "verdict": "warn",
+  "build_time": "2026-12-10T12:06:52.124033Z",
+  "mode": "gate",
+  "task": "borrow",
+  "verdict": "pass",
   "stats": {
-    "checked_files": 10,
+    "checked_files": 3,
     "block": 0,
     "quarantine": 0,
-    "warn": 3
+    "warn": 0
   },
   "checked": [
     "data/dashboard_data.json",
     "data/borrow_history.json",
-    "data/options_cache.json",
-    "data/vrp_live.json",
-    "data/vrp_health.json",
-    "data/nav_forecasts/_latest.json",
-    "data/underlying_intraday_spot.json",
-    "data/underlying_intraday_volume.json",
-    "data/letf_rebalance_flows_intraday_latest.json",
-    "data/corporate_actions.json"
+    "data/ci_state.json"
   ],
-  "findings": [
-    {
-      "severity": "warn",
-      "code": "stale_return_baseline_suppressed",
-      "artifact": "data/underlying_intraday_spot.json",
-      "detail": "945/951 symbols have no metrics row for the previous session 2026-12-03 (worst COPX 6d behind); their return was correctly withheld, but the metrics tail for them is not advancing",
-      "observed": 945
-    },
-    {
-      "severity": "warn",
-      "code": "artifact_stale",
-      "artifact": "data/nav_forecasts/_latest.json",
-      "detail": "build_time 2026-12-04T17:19:30.835930Z is 89.6 market-hours old (max 24h)",
-      "observed": 89.6,
-      "threshold": 24
-    },
-    {
-      "severity": "warn",
-      "code": "artifact_stale",
-      "artifact": "data/letf_rebalance_flows_intraday_latest.json",
-      "detail": "build_time 2026-11-27T15:18:06.857216Z is 211.6 market-hours old (max 24h)",
-      "observed": 211.6,
-      "threshold": 24
-    }
-  ]
+  "findings": []
 }
