@@ -1,50 +1,56 @@
 {
   "schema_v": 1,
-  "build_time": "2026-12-11T11:52:05.356831Z",
-  "mode": "sweep",
-  "task": null,
-  "verdict": "warn",
+  "build_time": "2026-12-11T21:48:41.372406Z",
+  "mode": "gate",
+  "task": "nav",
+  "verdict": "quarantine",
   "stats": {
-    "checked_files": 10,
+    "checked_files": 14,
     "block": 0,
-    "quarantine": 0,
-    "warn": 3
+    "quarantine": 2,
+    "warn": 1
   },
   "checked": [
-    "data/dashboard_data.json",
-    "data/borrow_history.json",
-    "data/options_cache.json",
-    "data/vrp_live.json",
-    "data/vrp_health.json",
     "data/nav_forecasts/_latest.json",
+    "data/nav_forecasts/snapshots",
+    "data/ci_state.json",
     "data/underlying_intraday_spot.json",
     "data/underlying_intraday_volume.json",
     "data/letf_rebalance_flows_intraday_latest.json",
-    "data/corporate_actions.json"
+    "data/options_cache.json",
+    "data/vrp_live.json",
+    "data/vrp_health.json",
+    "data/yieldboost_put_spreads_latest.json",
+    "data/yieldboost_options_target.json",
+    "data/event_calendar_known.json",
+    "data/event_calendar_inferred.json",
+    "data/event_calendar_combined.json"
   ],
   "findings": [
     {
       "severity": "warn",
       "code": "stale_return_baseline_suppressed",
       "artifact": "data/underlying_intraday_spot.json",
-      "detail": "945/951 symbols have no metrics row for the previous session 2026-12-03 (worst COPX 6d behind); their return was correctly withheld, but the metrics tail for them is not advancing",
-      "observed": 945
+      "detail": "104/946 symbols have no metrics row for the previous session 2026-12-10 (worst AAPX 1d behind); their return was correctly withheld, but the metrics tail for them is not advancing",
+      "observed": 104
     },
     {
-      "severity": "warn",
-      "code": "artifact_stale",
-      "artifact": "data/nav_forecasts/_latest.json",
-      "detail": "build_time 2026-12-04T17:19:30.835930Z is 114.5 market-hours old (max 24h)",
-      "observed": 114.5,
-      "threshold": 24
+      "severity": "quarantine",
+      "code": "return_outlier",
+      "artifact": "data/underlying_intraday_spot.json",
+      "detail": "LITZ moved -85.9% intraday (MAD z=19.0) with no declared split and no leverage corroboration \u2014 suspected bad quote",
+      "ticker": "LITZ",
+      "observed": -0.8591,
+      "threshold": 0.2
     },
     {
-      "severity": "warn",
-      "code": "artifact_stale",
-      "artifact": "data/letf_rebalance_flows_intraday_latest.json",
-      "detail": "build_time 2026-11-27T15:18:06.857216Z is 236.6 market-hours old (max 24h)",
-      "observed": 236.6,
-      "threshold": 24
+      "severity": "quarantine",
+      "code": "zombie_spot",
+      "artifact": "data/underlying_intraday_spot.json",
+      "detail": "LITZ spot 4.53 vs last metrics close 32.150001525878906 (x0.14) with no declared split \u2014 suspected stale/zombie quote",
+      "ticker": "LITZ",
+      "observed": 0.141,
+      "threshold": 2.5
     }
   ]
 }
