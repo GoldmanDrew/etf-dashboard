@@ -1,48 +1,28 @@
 {
   "schema_v": 1,
-  "build_time": "2026-12-11T21:48:41.372406Z",
-  "mode": "gate",
-  "task": "nav",
+  "build_time": "2026-12-12T06:39:29.666340Z",
+  "mode": "sweep",
+  "task": null,
   "verdict": "quarantine",
   "stats": {
-    "checked_files": 14,
+    "checked_files": 10,
     "block": 0,
-    "quarantine": 2,
-    "warn": 1
+    "quarantine": 1,
+    "warn": 0
   },
   "checked": [
-    "data/nav_forecasts/_latest.json",
-    "data/nav_forecasts/snapshots",
-    "data/ci_state.json",
-    "data/underlying_intraday_spot.json",
-    "data/underlying_intraday_volume.json",
-    "data/letf_rebalance_flows_intraday_latest.json",
+    "data/dashboard_data.json",
+    "data/borrow_history.json",
     "data/options_cache.json",
     "data/vrp_live.json",
     "data/vrp_health.json",
-    "data/yieldboost_put_spreads_latest.json",
-    "data/yieldboost_options_target.json",
-    "data/event_calendar_known.json",
-    "data/event_calendar_inferred.json",
-    "data/event_calendar_combined.json"
+    "data/nav_forecasts/_latest.json",
+    "data/underlying_intraday_spot.json",
+    "data/underlying_intraday_volume.json",
+    "data/letf_rebalance_flows_intraday_latest.json",
+    "data/corporate_actions.json"
   ],
   "findings": [
-    {
-      "severity": "warn",
-      "code": "stale_return_baseline_suppressed",
-      "artifact": "data/underlying_intraday_spot.json",
-      "detail": "104/946 symbols have no metrics row for the previous session 2026-12-10 (worst AAPX 1d behind); their return was correctly withheld, but the metrics tail for them is not advancing",
-      "observed": 104
-    },
-    {
-      "severity": "quarantine",
-      "code": "return_outlier",
-      "artifact": "data/underlying_intraday_spot.json",
-      "detail": "LITZ moved -85.9% intraday (MAD z=19.0) with no declared split and no leverage corroboration \u2014 suspected bad quote",
-      "ticker": "LITZ",
-      "observed": -0.8591,
-      "threshold": 0.2
-    },
     {
       "severity": "quarantine",
       "code": "zombie_spot",
