@@ -1,5 +1,5 @@
 {
-  "build_time": "2026-12-12T12:30:40.245958Z",
+  "build_time": "2026-12-13T05:01:51.477357Z",
   "thresholds": {
     "max_underlying_hours": 48.0,
     "max_flow_stale_pct": 25.0
@@ -50,7 +50,7 @@
   },
   "flow": {
     "latest_date": "2026-12-11",
-    "build_time": "2026-12-12T12:30:35.055741Z",
+    "build_time": "2026-12-13T05:01:46.179498Z",
     "underlyings_total": 269,
     "underlyings_stale": 0,
     "underlyings_stale_pct": 0.0,
@@ -72,28 +72,29 @@
   "metrics": {
     "latest_date": "2026-12-11",
     "latest_ok": 670,
-    "latest_stale_ok": 176,
+    "latest_stale_ok": 126,
     "latest_missing": 0,
     "latest_stale_by_kind": {
-      "issuer_lag": 167,
-      "market_backed_no_issuer_nav": 9
+      "issuer_lag": 117,
+      "market_backed_no_issuer_nav": 8,
+      "anchor_lag": 1
     },
-    "flow_blockers_prior_stale": 0,
+    "flow_blockers_prior_stale": 1,
     "prem_disc": {
       "rows_with_close": 679,
-      "rows_with_nav_and_close": 445,
-      "rows_suppressed_asof_mismatch": 234,
-      "median_prem_disc_bps": 10.630565217310151,
-      "lockstep_nav_close_count": 8,
-      "lockstep_nav_close_pct": 1.8,
+      "rows_with_nav_and_close": 498,
+      "rows_suppressed_asof_mismatch": 181,
+      "median_prem_disc_bps": 6.59157001085204,
+      "lockstep_nav_close_count": 26,
+      "lockstep_nav_close_pct": 5.22,
       "rex_nav_vs_implied_div_bps_gt5": 0,
       "rex_nav_vs_implied_div_bps_gt50": 0,
       "rex_nav_vs_implied_div_bps_max": null,
       "by_provider": {
         "yfinance": {
-          "rows": 244,
-          "median_prem_disc_bps": 93.79853431940924,
-          "lockstep_count": 2
+          "rows": 247,
+          "median_prem_disc_bps": 59.86679673415542,
+          "lockstep_count": 6
         },
         "tradr_axs": {
           "rows": 65,
@@ -114,6 +115,11 @@
           "rows": 27,
           "median_prem_disc_bps": 3.2501419062425216,
           "lockstep_count": 0
+        },
+        "defiance": {
+          "rows": 50,
+          "median_prem_disc_bps": -0.00024015555249882174,
+          "lockstep_count": 14
         },
         "proshares": {
           "rows": 45,
@@ -144,7 +150,7 @@
     "severe_tail_count": 0,
     "worst": [],
     "stale_tickers_sample": [],
-    "build_time": "2026-12-12T06:07:35.359430+00:00"
+    "build_time": "2026-12-13T04:48:56.819234+00:00"
   },
   "violations": [],
   "ok": true
