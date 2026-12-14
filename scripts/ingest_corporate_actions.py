@@ -59,7 +59,7 @@ Or via the scheduled workflow (``update-corporate-actions.yml``) which passes no
 
 Sister repos
 ============
-``GoldmanDrew/execution-repo`` copies the committed JSON from this repo's
+The private execution repo copies the committed JSON from this repo's
 ``main`` tree on GitHub (raw ``data/`` URLs) in CI so **only this repo** runs the
 Polygon + Google News ingest for that shared universe, keeping a single global
 API-key budget.

@@ -5,8 +5,9 @@ Neutral labeling: \"cash_residual_policy\" (never operator-desk / firm names).
 
 Sources (first hit wins):
   1. --from-compare PATH  (h_first vs crash-only compare JSON)
-  2. OPERATOR_SIZING_RUN_DIR or sibling ../execution-repo/data/runs/_latest
-     with b4_crash_budget.csv (+ optional b4_h_first.csv, b4_exec_cadence.json)
+  2. OPERATOR_SIZING_RUN_DIR / CASH_RESIDUAL_RUN_DIR, or <CASH_RESIDUAL_SIBLING_REPO>/data/runs/_latest
+     with b4_crash_budget.csv (+ optional b4_h_first.csv, b4_exec_cadence.json), then
+     <CASH_RESIDUAL_SIBLING_REPO>/data/runs/_compare/b4_h_first_compare.json
   3. Existing data/cash_residual_book_latest.json (refresh metadata only) — skipped if stale empty
 """
 from __future__ import annotations
@@ -21,15 +22,12 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "data" / "cash_residual_book_latest.json"
-DEFAULT_COMPARE = (
-    REPO.parent.parent
-    / "quant"
-    / "execution-repo"
-    / "data"
-    / "runs"
-    / "_compare"
-    / "b4_h_first_compare.json"
-)
+
+
+def _sibling_repo() -> Path | None:
+    """Optional local checkout of the sister execution repo (env CASH_RESIDUAL_SIBLING_REPO)."""
+    raw = os.environ.get("CASH_RESIDUAL_SIBLING_REPO", "").strip()
+    return Path(raw) if raw else None
 
 
 def _now() -> str:
@@ -234,19 +232,14 @@ def main() -> int:
         env = os.environ.get("OPERATOR_SIZING_RUN_DIR") or os.environ.get("CASH_RESIDUAL_RUN_DIR")
         if env:
             payload = from_run_dir(Path(env))
-    if payload is None:
-        sib = (
-            REPO.parent.parent
-            / "quant"
-            / "execution-repo"
-            / "data"
-            / "runs"
-            / "_latest"
-        )
+    sib_root = _sibling_repo()
+    if payload is None and sib_root is not None:
+        sib = sib_root / "data" / "runs" / "_latest"
         if sib.is_dir():
             payload = from_run_dir(sib)
-    if payload is None and DEFAULT_COMPARE.is_file():
-        payload = from_compare(DEFAULT_COMPARE)
+        compare = sib_root / "data" / "runs" / "_compare" / "b4_h_first_compare.json"
+        if payload is None and compare.is_file():
+            payload = from_compare(compare)
     if payload is None:
         raise SystemExit("No compare harness or GTP run dir found to build cash_residual_book_latest.json")
 

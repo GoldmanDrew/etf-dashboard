@@ -66,7 +66,7 @@ LOGGER = logging.getLogger("forecast_nav")
 # Feature gates -- default off so behavior matches the conservative day-clock
 # build that's been logging realized accuracy. Flip these on once we have a
 # few weeks of paired forecasts to compare. Both env vars are also honored by
-# execution-repo's copy of this file (kept in sync intentionally).
+# the execution repo's copy of this file (kept in sync intentionally).
 INTRADAY_DT_ENABLED = os.getenv("NAV_FORECAST_INTRADAY_DT", "0").lower() in ("1", "true", "yes")
 APPLY_DISTRIBUTION_ENABLED = os.getenv("NAV_FORECAST_APPLY_DISTRIBUTION", "0").lower() in ("1", "true", "yes")
 TRADING_CALENDAR = os.getenv("NAV_FORECAST_TRADING_CALENDAR", "XNYS")
