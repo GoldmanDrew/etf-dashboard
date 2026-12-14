@@ -805,7 +805,7 @@ index.html
 │   ├── assets/expected_decay.js     (standalone Itô calculator)
 │   ├── assets/scenario_returns.js   (vol/shock grid + LETF model)
 │   ├── assets/trade_lab.js          (Black-Scholes + leg builder)
-│   ├── assets/pair_backtest.js      (`simulateInversePairBacktest`: **Diamond-Creek-Quant parity** on sizing, β-adj rebalance, trapezoid borrow drag, and `Math.max(0, slippageBps)` t-cost only — no inverse floor/impact fallback; `toNum`/IIFE global match DCQ. h = |MV_ETF|/|MV_und| (Chart prefills **1/|β|**); **borrow** stays **etf-dashboard / IBKR**: `borrow_current` forward-fill + `borrowHistoryPointForAvg` / row fallbacks, **short_favorable_positive**. Chart `Backtest` recomputes sim each render via IIFE like DCQ. `buildTotalReturnBacktestSeries`; legacy `runPairBacktest`)
+│   ├── assets/pair_backtest.js      (`simulateInversePairBacktest`: **execution-repo parity** on sizing, β-adj rebalance, trapezoid borrow drag, and `Math.max(0, slippageBps)` t-cost only — no inverse floor/impact fallback; `toNum`/IIFE global match the execution repo. h = |MV_ETF|/|MV_und| (Chart prefills **1/|β|**); **borrow** stays **etf-dashboard / IBKR**: `borrow_current` forward-fill + `borrowHistoryPointForAvg` / row fallbacks, **short_favorable_positive**. Chart `Backtest` recomputes sim each render via IIFE like the execution repo. `buildTotalReturnBacktestSeries`; legacy `runPairBacktest`)
 │   ├── assets/options_data.js       (options cache helpers)
 │   ├── babel-standalone CDN
 │   └── <script type="text/babel">                                (lines 1248–end)
@@ -1028,19 +1028,19 @@ node tests/test_trade_lab.js
 
 The JS tests are plain Node scripts (no test runner). They use `assert` and exit non-zero on failure.
 
-### 12.7 Sync **Diamond-Creek-Quant** (`GoldmanDrew/Diamond-Creek-Quant`) with this repo’s ETF metrics / Stats pipeline
+### 12.7 Sync the private execution repo with this repo’s ETF metrics / Stats pipeline
 
-Cloud agents cannot push to that repo (token has no `push` on it). From your laptop (path to your **Diamond-Creek-Quant** clone):
+Cloud agents cannot push to that repo (token has no `push` on it). From your laptop (path to your execution repo clone):
 
 ```bash
 cd /path/to/etf-dashboard   # this repo
-./scripts/sync_diamond_creek_quant_metrics.sh /path/to/Diamond-Creek-Quant
-cd /path/to/Diamond-Creek-Quant
+./scripts/sync_metrics_to_execution_repo.sh /path/to/execution-repo
+cd /path/to/execution-repo
 python3 -m pytest tests/test_backfill_underlying_adj_close_script.py tests/test_etf_metrics_shares_repair.py -v
 git add -A && git commit -m "sync: etf-dashboard ETF metrics + underlying adj close pipeline" && git push origin master
 ```
 
-Then run **Update ETF Metrics** on Diamond-Creek-Quant (or `python scripts/ingest_etf_metrics.py` then `python scripts/backfill_underlying_adj_close.py`) so `data/etf_metrics_daily.json` picks up filled `underlying_adj_close`, and let **build-and-deploy** publish Pages.
+Then run **Update ETF Metrics** in the execution repo (or `python scripts/ingest_etf_metrics.py` then `python scripts/backfill_underlying_adj_close.py`) so `data/etf_metrics_daily.json` picks up filled `underlying_adj_close`, and let **build-and-deploy** publish Pages.
 
 ### 12.8 Recover YieldBOOST Vol / VRP after a deploy gap
 

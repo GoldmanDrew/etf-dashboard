@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Sync ETF metrics / Stats-tab plumbing from GoldmanDrew/etf-dashboard main
-# into a local Diamond-Creek-Quant clone (no push — you commit from your machine).
+# into a local clone of the private execution repo (no push — you commit from your machine).
 #
 # Usage:
-#   chmod +x scripts/sync_diamond_creek_quant_metrics.sh
-#   ./scripts/sync_diamond_creek_quant_metrics.sh /path/to/Diamond-Creek-Quant
+#   chmod +x scripts/sync_metrics_to_execution_repo.sh
+#   ./scripts/sync_metrics_to_execution_repo.sh /path/to/execution-repo
 #
 # Or from anywhere (downloads this script's siblings from raw GitHub; set
 # GITHUB_TOKEN is optional and only needed if you hit unauthenticated rate limits):
-#   curl -fsSL "https://raw.githubusercontent.com/GoldmanDrew/etf-dashboard/main/scripts/sync_diamond_creek_quant_metrics.sh" | bash -s -- /path/to/Diamond-Creek-Quant
+#   curl -fsSL "https://raw.githubusercontent.com/GoldmanDrew/etf-dashboard/main/scripts/sync_metrics_to_execution_repo.sh" | bash -s -- /path/to/execution-repo
 #
 set -euo pipefail
 
@@ -20,9 +20,9 @@ if [[ -n "${GITHUB_TOKEN:-}" ]]; then
   AUTH_ARGS=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
 fi
 
-DCQ_ROOT="${1:-}"
-if [[ -z "${DCQ_ROOT}" ]] || [[ ! -d "${DCQ_ROOT}/.git" ]]; then
-  echo "usage: $0 /path/to/Diamond-Creek-Quant" >&2
+TARGET_ROOT="${1:-}"
+if [[ -z "${TARGET_ROOT}" ]] || [[ ! -d "${TARGET_ROOT}/.git" ]]; then
+  echo "usage: $0 /path/to/execution-repo" >&2
   exit 1
 fi
 
@@ -36,15 +36,15 @@ fetch() {
 }
 
 echo "==> Fetching Python + test from ${UPSTREAM} (${BRANCH})"
-fetch "scripts/ingest_etf_metrics.py" "${DCQ_ROOT}/scripts/ingest_etf_metrics.py"
-fetch "scripts/backfill_underlying_adj_close.py" "${DCQ_ROOT}/scripts/backfill_underlying_adj_close.py"
-fetch "scripts/bootstrap_metrics_yahoo_history.py" "${DCQ_ROOT}/scripts/bootstrap_metrics_yahoo_history.py"
-fetch "scripts/recover_rex_nav_from_git_history.py" "${DCQ_ROOT}/scripts/recover_rex_nav_from_git_history.py"
-fetch "tests/test_backfill_underlying_adj_close_script.py" "${DCQ_ROOT}/tests/test_backfill_underlying_adj_close_script.py"
-fetch "tests/test_recover_rex_nav_from_git_history.py" "${DCQ_ROOT}/tests/test_recover_rex_nav_from_git_history.py"
-fetch "tests/test_bootstrap_metrics_yahoo_history.py" "${DCQ_ROOT}/tests/test_bootstrap_metrics_yahoo_history.py"
+fetch "scripts/ingest_etf_metrics.py" "${TARGET_ROOT}/scripts/ingest_etf_metrics.py"
+fetch "scripts/backfill_underlying_adj_close.py" "${TARGET_ROOT}/scripts/backfill_underlying_adj_close.py"
+fetch "scripts/bootstrap_metrics_yahoo_history.py" "${TARGET_ROOT}/scripts/bootstrap_metrics_yahoo_history.py"
+fetch "scripts/recover_rex_nav_from_git_history.py" "${TARGET_ROOT}/scripts/recover_rex_nav_from_git_history.py"
+fetch "tests/test_backfill_underlying_adj_close_script.py" "${TARGET_ROOT}/tests/test_backfill_underlying_adj_close_script.py"
+fetch "tests/test_recover_rex_nav_from_git_history.py" "${TARGET_ROOT}/tests/test_recover_rex_nav_from_git_history.py"
+fetch "tests/test_bootstrap_metrics_yahoo_history.py" "${TARGET_ROOT}/tests/test_bootstrap_metrics_yahoo_history.py"
 
-WF="${DCQ_ROOT}/.github/workflows/update-etf-metrics.yml"
+WF="${TARGET_ROOT}/.github/workflows/update-etf-metrics.yml"
 [[ -f "$WF" ]] || die "missing ${WF}"
 
 if grep -q "scripts/backfill_underlying_adj_close.py" "$WF"; then
@@ -73,7 +73,7 @@ path.write_text(text.replace(needle, insert, 1), encoding="utf-8")
 PY
 fi
 
-IDX="${DCQ_ROOT}/index.html"
+IDX="${TARGET_ROOT}/index.html"
 [[ -f "$IDX" ]] || die "missing ${IDX}"
 
 echo "==> Patching index.html cache bust (etf_metrics_daily + etf_distributions → 1-minute bucket)"
@@ -93,17 +93,17 @@ if old2 in t:
 path.write_text(t, encoding="utf-8")
 PY
 
-AG="${DCQ_ROOT}/AGENTS.md"
+AG="${TARGET_ROOT}/AGENTS.md"
 if [[ -f "$AG" ]] && ! grep -q "backfill_underlying_adj_close.py" "$AG"; then
   echo "==> Appending short AGENTS.md note (manual one-liner)"
   cat >>"$AG" <<'NOTE'
 
-**etf-dashboard parity (Stats / `underlying_adj_close`):** `scripts/ingest_etf_metrics.py` matches upstream gap backfill + skip-path behavior; `update-etf-metrics.yml` runs `scripts/backfill_underlying_adj_close.py` after ingest; `index.html` busts `etf_metrics_daily.json` / `etf_distributions.json` on a **1-minute** `?t=` bucket. Re-sync with `etf-dashboard` via `scripts/sync_diamond_creek_quant_metrics.sh`.
+**etf-dashboard parity (Stats / `underlying_adj_close`):** `scripts/ingest_etf_metrics.py` matches upstream gap backfill + skip-path behavior; `update-etf-metrics.yml` runs `scripts/backfill_underlying_adj_close.py` after ingest; `index.html` busts `etf_metrics_daily.json` / `etf_distributions.json` on a **1-minute** `?t=` bucket. Re-sync with `etf-dashboard` via `scripts/sync_metrics_to_execution_repo.sh`.
 NOTE
 fi
 
 echo ""
-echo "Done. Next in ${DCQ_ROOT}:"
+echo "Done. Next in ${TARGET_ROOT}:"
 echo "  git status"
 echo "  python3 -m pytest tests/test_backfill_underlying_adj_close_script.py tests/test_bootstrap_metrics_yahoo_history.py tests/test_etf_metrics_shares_repair.py tests/test_recover_rex_nav_from_git_history.py -v"
 echo "  git add -A && git commit -m 'sync: etf-dashboard ETF metrics + underlying adj close pipeline' && git push"
