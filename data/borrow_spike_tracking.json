@@ -1,39 +1,39 @@
 {
-  "as_of": "2026-12-13T10:13:31.856168Z",
+  "as_of": "2026-12-14T19:24:56.540193Z",
   "program_phase": "v2_shipped_monitoring",
   "milestones": [
     {
       "id": "l0_replay_positives_20",
       "description": "Enough L0 catastrophic spikes for stable eval",
-      "current": 106,
+      "current": 108,
       "target": 20,
       "status": "done"
     },
     {
       "id": "l2_replay_positives_100",
       "description": "L2 relative-stress label positives for model dev gates",
-      "current": 2799,
+      "current": 2814,
       "target": 100,
       "status": "done"
     },
     {
       "id": "live_prediction_days_60",
       "description": "Daily prediction archive depth",
-      "current": 159,
+      "current": 160,
       "target": 60,
       "status": "done"
     },
     {
       "id": "utilization_coverage_0p8",
       "description": "Supply feature coverage for logistic_v2",
-      "current": 0.9982,
+      "current": 0.9979,
       "target": 0.8,
       "status": "done"
     },
     {
       "id": "l2_elevated_band_hit_rate",
       "description": "Calibrated elevated tier realized rate > 0",
-      "current": 0.201686,
+      "current": 0.200688,
       "target": 0.05,
       "status": "done"
     },
@@ -54,7 +54,7 @@
     {
       "id": "live_elevated_hit_rate_60d",
       "description": "Rolling 60d elevated/high tier L2 realized rate",
-      "current": 0.195572,
+      "current": 0.197747,
       "target": 0.05,
       "status": "done"
     }
@@ -66,22 +66,22 @@
     "trader_headline_label": "L0"
   },
   "model_comparison": {
-    "v1_l0_auroc": 0.977945,
-    "v2_l2_auroc": 0.803124,
-    "v2_auroc_delta": -0.174821,
-    "v1_l0_positives": 106,
-    "v2_l2_positives": 2799,
-    "v2_ece": 0.009065,
-    "v2_elevated_realized": 0.201686,
+    "v1_l0_auroc": 0.977964,
+    "v2_l2_auroc": 0.802259,
+    "v2_auroc_delta": -0.175705,
+    "v1_l0_positives": 108,
+    "v2_l2_positives": 2814,
+    "v2_ece": 0.008995,
+    "v2_elevated_realized": 0.200688,
     "recommendation": "Continue monitoring v2; v1 remains primary until v2 AUROC stable."
   },
   "live_track": {
     "n_rows": 65410,
     "positives": 65,
-    "prediction_snapshot_days": 159
+    "prediction_snapshot_days": 160
   },
   "forecast_lane": {
-    "n_symbols": 658,
+    "n_symbols": 661,
     "method": "boosting_drift_lightgbm",
     "registry_winner": "boosting"
   },
@@ -89,13 +89,13 @@
   "live_calibration_monitor": {
     "status": "ok",
     "window_days": 60,
-    "as_of": "2026-12-13",
-    "cutoff_date": "2026-10-14",
-    "n_rows": 20927,
-    "n_elevated_tier": 2225,
-    "n_elevated_strict": 813,
-    "elevated_tier_hit_rate": 0.13618,
-    "elevated_strict_hit_rate": 0.195572,
+    "as_of": "2026-12-14",
+    "cutoff_date": "2026-10-15",
+    "n_rows": 20409,
+    "n_elevated_tier": 2195,
+    "n_elevated_strict": 799,
+    "elevated_tier_hit_rate": 0.135763,
+    "elevated_strict_hit_rate": 0.197747,
     "elevated_floor": 0.05,
     "alert": null,
     "label_column": "y_spike_l2"
@@ -105,8 +105,8 @@
   ],
   "findings_summary": {
     "best_estimate_borrow": "Combine (1) current borrow level, (2) v2 calibrated L2 stress score for spike risk, and (3) delta_borrow_5d_p50 OLS forecast for directional drift. Level/momentum features explain ~5% of forward borrow change; spike L0 remains too rare for calibrated probabilities.",
-    "spike_headline": "L0 catastrophic spikes: 106 in 101054 replay rows \u2014 use rank/decile, not raw P\u226530%.",
-    "stress_headline": "L2 relative stress: 2799 events \u2014 v2+calibration for watch/elevated/high tiers.",
+    "spike_headline": "L0 catastrophic spikes: 108 in 101586 replay rows \u2014 use rank/decile, not raw P\u226530%.",
+    "stress_headline": "L2 relative stress: 2814 events \u2014 v2+calibration for watch/elevated/high tiers.",
     "forecast_headline": "Positive delta_borrow_5d_p50 means expected increase in annual borrow fee over the next 5 IBKR/git observations. Low R\u00b2 (~5%) \u2014 use as directional stress, not point forecast.",
     "model_choice": "Continue monitoring v2; v1 remains primary until v2 AUROC stable."
   }
