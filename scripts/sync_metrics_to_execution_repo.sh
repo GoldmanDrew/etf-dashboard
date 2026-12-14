@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sync ETF metrics / Stats-tab plumbing from GoldmanDrew/etf-dashboard main
-# into a local execution-repo clone (no push — you commit from your machine).
+# into a local clone of the private execution repo (no push — you commit from your machine).
 #
 # Usage:
 #   chmod +x scripts/sync_metrics_to_execution_repo.sh

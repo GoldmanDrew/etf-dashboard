@@ -96,7 +96,7 @@ def opt2_cfg_from_policy(policy: Mapping[str, Any]) -> dict[str, Any]:
     cb = dict(opt2.get("crash_budget") or {})
     cb.setdefault("enabled", True)
     # Match Magis/ls-algo GTP: relative rho + scale_to_budget refill.
-    # execution-repo production path uses scale_to_budget=false (see port plan).
+    # The execution repo's production path uses scale_to_budget=false (see port plan).
     cb.setdefault("rho", 0.0075)
     cb.setdefault("scale_to_budget", True)
     cb.setdefault("apply_on_cadence_due_only", True)
