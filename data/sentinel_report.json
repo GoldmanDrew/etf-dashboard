@@ -1,6 +1,6 @@
 {
   "schema_v": 1,
-  "build_time": "2026-12-15T14:14:15.681678Z",
+  "build_time": "2026-12-15T16:19:11.484061Z",
   "mode": "sweep",
   "task": null,
   "verdict": "warn",
@@ -8,7 +8,7 @@
     "checked_files": 10,
     "block": 0,
     "quarantine": 0,
-    "warn": 2
+    "warn": 3
   },
   "checked": [
     "data/dashboard_data.json",
@@ -25,18 +25,25 @@
   "findings": [
     {
       "severity": "warn",
+      "code": "stale_return_baseline_suppressed",
+      "artifact": "data/underlying_intraday_spot.json",
+      "detail": "104/933 symbols have no metrics row for the previous session 2026-12-14 (worst AAPX 3d behind); their return was correctly withheld, but the metrics tail for them is not advancing",
+      "observed": 104
+    },
+    {
+      "severity": "warn",
       "code": "artifact_stale",
       "artifact": "data/nav_forecasts/_latest.json",
-      "detail": "build_time 2026-12-11T21:30:56.513196Z is 40.7 market-hours old (max 24h)",
-      "observed": 40.7,
+      "detail": "build_time 2026-12-11T21:30:56.513196Z is 42.8 market-hours old (max 24h)",
+      "observed": 42.8,
       "threshold": 24
     },
     {
       "severity": "warn",
       "code": "artifact_stale",
       "artifact": "data/letf_rebalance_flows_intraday_latest.json",
-      "detail": "build_time 2026-12-11T21:31:01.160871Z is 40.7 market-hours old (max 24h)",
-      "observed": 40.7,
+      "detail": "build_time 2026-12-11T21:31:01.160871Z is 42.8 market-hours old (max 24h)",
+      "observed": 42.8,
       "threshold": 24
     }
   ]
