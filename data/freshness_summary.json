@@ -1,28 +1,28 @@
 {
-  "build_time": "2026-12-22T04:11:11.917967Z",
+  "build_time": "2026-12-22T20:28:14.090017Z",
   "thresholds": {
     "max_underlying_hours": 48.0,
     "max_flow_stale_pct": 25.0
   },
   "options": {
-    "build_time": "2026-12-22T03:32:13.555410Z",
+    "build_time": "2026-12-22T16:15:34.107948Z",
     "yieldboost_targeted": true,
     "yieldboost_sleeves_only": false,
-    "yieldboost_underlyings_refreshed_count": 21,
-    "yieldboost_underlyings_prefetched_count": 21,
-    "yieldboost_underlyings_skipped_fresh_count": 0,
+    "yieldboost_underlyings_refreshed_count": 12,
+    "yieldboost_underlyings_prefetched_count": 12,
+    "yieldboost_underlyings_skipped_fresh_count": 9,
     "yieldboost_refresh_order_head": [
       "CRCA",
       "MRAL",
-      "AMZN",
-      "NVDA",
+      "SPY",
+      "QBTS",
+      "SMCI",
+      "TSLA",
       "RGTI",
-      "IBIT",
-      "RIOT",
-      "SMCI"
+      "XBI"
     ],
     "monitored_symbols_count": 401,
-    "freshness_enforced_count": 42,
+    "freshness_enforced_count": 33,
     "cached_monitored_count": 385,
     "missing_monitored_symbols": [
       "SLVK",
@@ -45,19 +45,19 @@
     "stale_enforced_symbols": [],
     "pruned_unmonitored_count": null,
     "oldest_symbol": "AMD",
-    "oldest_symbol_age_minutes": 38,
+    "oldest_symbol_age_minutes": 252,
     "oldest_enforced_symbol": "AMD",
-    "oldest_enforced_symbol_age_minutes": 38
+    "oldest_enforced_symbol_age_minutes": 252
   },
   "vrp": {
-    "worst_underlying_symbol": "AMD",
-    "worst_underlying_options_age_minutes": 38,
-    "underlying_options_as_of_min": "2026-12-22T03:32:13.555410Z",
+    "worst_underlying_symbol": "CRCL",
+    "worst_underlying_options_age_minutes": 947,
+    "underlying_options_as_of_min": "2026-12-22T04:40:43.599088Z",
     "iv_coverage_front_pct": 0.8571
   },
   "flow": {
     "latest_date": "2026-12-21",
-    "build_time": "2026-12-22T04:11:05.902065Z",
+    "build_time": "2026-12-22T20:28:06.892321Z",
     "underlyings_total": 282,
     "underlyings_stale": 4,
     "underlyings_stale_pct": 1.42,
@@ -67,9 +67,10 @@
     "underlyings_stale_by_reason": {
       "quality_excluded": 4
     },
-    "fund_rows_on_latest_date": 680,
+    "fund_rows_on_latest_date": 682,
     "fund_quality_counts": {
       "income_overlay": 21,
+      "missing_leverage": 2,
       "missing_prior_aum": 13,
       "ok": 539,
       "product_class:autocallable": 8,
@@ -109,50 +110,72 @@
   "metrics": {
     "latest_date": "2026-12-21",
     "latest_ok": 676,
-    "latest_stale_ok": 239,
+    "latest_stale_ok": 13,
     "latest_missing": 0,
     "latest_stale_by_kind": {
-      "issuer_lag": 120,
-      "anchor_lag": 67,
-      "proshares_fallback": 44,
-      "market_backed_no_issuer_nav": 8
+      "market_backed_no_issuer_nav": 13
     },
-    "flow_blockers_prior_stale": 111,
+    "flow_blockers_prior_stale": 0,
     "prem_disc": {
-      "rows_with_close": 690,
-      "rows_with_nav_and_close": 237,
-      "rows_suppressed_asof_mismatch": 453,
-      "median_prem_disc_bps": 7.050638785126008,
-      "lockstep_nav_close_count": 10,
-      "lockstep_nav_close_pct": 4.22,
+      "rows_with_close": 691,
+      "rows_with_nav_and_close": 470,
+      "rows_suppressed_asof_mismatch": 221,
+      "median_prem_disc_bps": -1.3585103918660513e-05,
+      "lockstep_nav_close_count": 34,
+      "lockstep_nav_close_pct": 7.23,
       "rex_nav_vs_implied_div_bps_gt5": 0,
       "rex_nav_vs_implied_div_bps_gt50": 0,
-      "rex_nav_vs_implied_div_bps_max": null,
+      "rex_nav_vs_implied_div_bps_max": 4.807692307693059,
       "by_provider": {
         "yfinance": {
-          "rows": 144,
-          "median_prem_disc_bps": 42.85710492333797,
+          "rows": 108,
+          "median_prem_disc_bps": 32.72340667907237,
+          "lockstep_count": 1
+        },
+        "tradr_axs": {
+          "rows": 65,
+          "median_prem_disc_bps": 2.523300280778057,
           "lockstep_count": 2
         },
+        "granite_shares": {
+          "rows": 74,
+          "median_prem_disc_bps": -5.111984223957556,
+          "lockstep_count": 5
+        },
         "direxion": {
-          "rows": 34,
-          "median_prem_disc_bps": 42.4912936380514,
+          "rows": 41,
+          "median_prem_disc_bps": -5.921651346106853,
           "lockstep_count": 0
+        },
+        "roundhill": {
+          "rows": 16,
+          "median_prem_disc_bps": 12.344750398694758,
+          "lockstep_count": 1
+        },
+        "rex_shares": {
+          "rows": 33,
+          "median_prem_disc_bps": 0.0,
+          "lockstep_count": 6
+        },
+        "yieldmax": {
+          "rows": 28,
+          "median_prem_disc_bps": -12.600885533131176,
+          "lockstep_count": 1
+        },
+        "defiance": {
+          "rows": 50,
+          "median_prem_disc_bps": 0.00021332081544535157,
+          "lockstep_count": 12
         },
         "proshares": {
           "rows": 47,
-          "median_prem_disc_bps": -4.530398231421943,
-          "lockstep_count": 4
+          "median_prem_disc_bps": 1.5124023732877354,
+          "lockstep_count": 2
         },
         "merged": {
-          "rows": 6,
-          "median_prem_disc_bps": -59.215484498265845,
+          "rows": 5,
+          "median_prem_disc_bps": 284.8572541573877,
           "lockstep_count": 1
-        },
-        "roundhill": {
-          "rows": 3,
-          "median_prem_disc_bps": 14.450618986449593,
-          "lockstep_count": 0
         },
         "polygon": {
           "rows": 1,
@@ -169,113 +192,11 @@
   },
   "metrics_staleness": {
     "global_max": "2026-12-21",
-    "universe_stale": 166,
+    "universe_stale": 0,
     "severe_tail_count": 0,
-    "worst": [
-      {
-        "ticker": "AAPB",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AAPW",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AAPX",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AHD",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AIL",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AMDL",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AMDW",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AMYY",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AMZW",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AMZZ",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      }
-    ],
-    "stale_tickers_sample": [
-      {
-        "ticker": "AAPB",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AAPW",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AAPX",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AHD",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AIL",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AMDL",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AMDW",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AMYY",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AMZW",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      },
-      {
-        "ticker": "AMZZ",
-        "last_date": "2026-12-18",
-        "days_behind": 3
-      }
-    ],
-    "build_time": "2026-12-22T00:08:11.610098+00:00"
+    "worst": [],
+    "stale_tickers_sample": [],
+    "build_time": "2026-12-22T20:10:07.374175+00:00"
   },
   "violations": [],
   "ok": true
