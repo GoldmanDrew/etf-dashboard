@@ -1,11 +1,11 @@
 {
-  "build_time": "2026-12-26T18:58:17.223157Z",
+  "build_time": "2026-12-29T01:53:27.737518Z",
   "thresholds": {
     "max_underlying_hours": 48.0,
     "max_flow_stale_pct": 25.0
   },
   "options": {
-    "build_time": "2026-12-26T02:42:29.169723Z",
+    "build_time": "2026-12-28T14:56:07.173409Z",
     "yieldboost_targeted": true,
     "yieldboost_sleeves_only": false,
     "yieldboost_underlyings_refreshed_count": 21,
@@ -14,12 +14,12 @@
     "yieldboost_refresh_order_head": [
       "RGTI",
       "XBI",
-      "SMCI",
-      "QBTS",
-      "RIOT",
       "SOXX",
+      "SPY",
+      "QQQ",
       "TSLA",
-      "QQQ"
+      "RIOT",
+      "SMCI"
     ],
     "monitored_symbols_count": 401,
     "freshness_enforced_count": 42,
@@ -45,84 +45,106 @@
     "stale_enforced_symbols": [],
     "pruned_unmonitored_count": null,
     "oldest_symbol": "AMD",
-    "oldest_symbol_age_minutes": 0,
+    "oldest_symbol_age_minutes": 657,
     "oldest_enforced_symbol": "AMD",
-    "oldest_enforced_symbol_age_minutes": 0
+    "oldest_enforced_symbol_age_minutes": 657
   },
   "vrp": {
     "worst_underlying_symbol": "AMD",
-    "worst_underlying_options_age_minutes": 0,
-    "underlying_options_as_of_min": "2026-12-26T02:42:29.169723Z",
+    "worst_underlying_options_age_minutes": 657,
+    "underlying_options_as_of_min": "2026-12-28T14:56:07.173409Z",
     "iv_coverage_front_pct": 0.9524
   },
   "flow": {
-    "latest_date": "2026-12-24",
-    "build_time": "2026-12-26T18:58:12.719388Z",
+    "latest_date": "2026-12-28",
+    "build_time": "2026-12-29T01:53:22.877899Z",
     "underlyings_total": 278,
-    "underlyings_stale": 0,
-    "underlyings_stale_pct": 0.0,
+    "underlyings_stale": 5,
+    "underlyings_stale_pct": 1.8,
     "underlyings_issuer_publish_lag": 0,
-    "underlyings_actionable_stale": 0,
-    "underlyings_actionable_stale_pct": 0.0,
-    "underlyings_stale_by_reason": {},
-    "fund_rows_on_latest_date": 676,
+    "underlyings_actionable_stale": 5,
+    "underlyings_actionable_stale_pct": 1.8,
+    "underlyings_stale_by_reason": {
+      "quality_excluded": 5
+    },
+    "fund_rows_on_latest_date": 674,
     "fund_quality_counts": {
       "income_overlay": 21,
-      "missing_leverage": 2,
       "missing_prior_aum": 13,
-      "ok": 577,
+      "missing_underlying_return": 1,
+      "ok": 532,
       "product_class:autocallable": 8,
-      "product_class:passive_low_delta": 55
+      "product_class:passive_low_delta": 55,
+      "stale_aum": 44
     },
-    "stale_aum_by_prior_kind": {},
-    "top_stale_by_abs_net_moc": []
+    "stale_aum_by_prior_kind": {
+      "proshares_fallback": 44
+    },
+    "top_stale_by_abs_net_moc": [
+      {
+        "underlying": "QQQ",
+        "date": "2026-12-24",
+        "abs_net_moc_dollars": 1198602287.77,
+        "reason": "quality_excluded"
+      },
+      {
+        "underlying": "USO",
+        "date": "2026-12-24",
+        "abs_net_moc_dollars": 34482382.33,
+        "reason": "quality_excluded"
+      },
+      {
+        "underlying": "DIA",
+        "date": "2026-12-24",
+        "abs_net_moc_dollars": 15522096.85,
+        "reason": "quality_excluded"
+      },
+      {
+        "underlying": "EFA",
+        "date": "2026-12-24",
+        "abs_net_moc_dollars": 484020.86,
+        "reason": "quality_excluded"
+      },
+      {
+        "underlying": "CHNL",
+        "date": "2026-12-24",
+        "abs_net_moc_dollars": 112483.12,
+        "reason": "quality_excluded"
+      }
+    ]
   },
   "metrics": {
-    "latest_date": "2026-12-24",
+    "latest_date": "2026-12-28",
     "latest_ok": 670,
-    "latest_stale_ok": 46,
+    "latest_stale_ok": 241,
     "latest_missing": 0,
     "latest_stale_by_kind": {
-      "issuer_lag": 33,
-      "market_backed_no_issuer_nav": 10,
-      "anchor_lag": 3
+      "issuer_lag": 120,
+      "anchor_lag": 68,
+      "proshares_fallback": 44,
+      "market_backed_no_issuer_nav": 9
     },
-    "flow_blockers_prior_stale": 3,
+    "flow_blockers_prior_stale": 112,
     "prem_disc": {
       "rows_with_close": 685,
-      "rows_with_nav_and_close": 635,
-      "rows_suppressed_asof_mismatch": 50,
-      "median_prem_disc_bps": -5.097727342962584,
-      "lockstep_nav_close_count": 32,
-      "lockstep_nav_close_pct": 5.04,
+      "rows_with_nav_and_close": 339,
+      "rows_suppressed_asof_mismatch": 346,
+      "median_prem_disc_bps": -8.859914528651316,
+      "lockstep_nav_close_count": 16,
+      "lockstep_nav_close_pct": 4.72,
       "rex_nav_vs_implied_div_bps_gt5": 0,
       "rex_nav_vs_implied_div_bps_gt50": 0,
       "rex_nav_vs_implied_div_bps_max": null,
       "by_provider": {
         "yfinance": {
-          "rows": 386,
-          "median_prem_disc_bps": -10.347092101055196,
-          "lockstep_count": 18
-        },
-        "tradr_axs": {
-          "rows": 65,
-          "median_prem_disc_bps": -7.627126442202735,
-          "lockstep_count": 0
-        },
-        "granite_shares": {
-          "rows": 74,
-          "median_prem_disc_bps": -0.6139593804357244,
-          "lockstep_count": 4
+          "rows": 250,
+          "median_prem_disc_bps": -15.121814898365596,
+          "lockstep_count": 8
         },
         "direxion": {
-          "rows": 37,
-          "median_prem_disc_bps": 54.51394698812621,
-          "lockstep_count": 1
-        },
-        "roundhill": {
-          "rows": 16,
-          "median_prem_disc_bps": 9.703339298858136,
-          "lockstep_count": 1
+          "rows": 31,
+          "median_prem_disc_bps": -15.6748333968353,
+          "lockstep_count": 0
         },
         "proshares": {
           "rows": 47,
@@ -130,9 +152,14 @@
           "lockstep_count": 4
         },
         "merged": {
-          "rows": 7,
-          "median_prem_disc_bps": -19.960079840319377,
+          "rows": 5,
+          "median_prem_disc_bps": -163.71054268166534,
           "lockstep_count": 1
+        },
+        "roundhill": {
+          "rows": 3,
+          "median_prem_disc_bps": 14.450618986449593,
+          "lockstep_count": 0
         },
         "polygon": {
           "rows": 1,
@@ -148,12 +175,114 @@
     }
   },
   "metrics_staleness": {
-    "global_max": "2026-12-24",
-    "universe_stale": 0,
+    "global_max": "2026-12-28",
+    "universe_stale": 166,
     "severe_tail_count": 0,
-    "worst": [],
-    "stale_tickers_sample": [],
-    "build_time": "2026-12-26T18:35:13.480834+00:00"
+    "worst": [
+      {
+        "ticker": "AAPB",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AAPW",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AAPX",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AHD",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AIL",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AMDL",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AMDW",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AMYY",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AMZW",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AMZZ",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      }
+    ],
+    "stale_tickers_sample": [
+      {
+        "ticker": "AAPB",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AAPW",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AAPX",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AHD",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AIL",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AMDL",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AMDW",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AMYY",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AMZW",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      },
+      {
+        "ticker": "AMZZ",
+        "last_date": "2026-12-24",
+        "days_behind": 4
+      }
+    ],
+    "build_time": "2026-12-29T01:35:58.390941+00:00"
   },
   "violations": [],
   "ok": true
