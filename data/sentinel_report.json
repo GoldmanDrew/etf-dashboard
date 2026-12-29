@@ -1,38 +1,79 @@
 {
   "schema_v": 1,
-  "build_time": "2026-12-29T16:11:53.064316Z",
-  "mode": "gate",
-  "task": "nav",
-  "verdict": "warn",
+  "build_time": "2026-12-29T20:55:39.405365Z",
+  "mode": "sweep",
+  "task": null,
+  "verdict": "quarantine",
   "stats": {
-    "checked_files": 14,
+    "checked_files": 10,
     "block": 0,
-    "quarantine": 0,
+    "quarantine": 5,
     "warn": 1
   },
   "checked": [
-    "data/nav_forecasts/_latest.json",
-    "data/nav_forecasts/snapshots",
-    "data/ci_state.json",
-    "data/underlying_intraday_spot.json",
-    "data/underlying_intraday_volume.json",
-    "data/letf_rebalance_flows_intraday_latest.json",
+    "data/dashboard_data.json",
+    "data/borrow_history.json",
     "data/options_cache.json",
     "data/vrp_live.json",
     "data/vrp_health.json",
-    "data/yieldboost_put_spreads_latest.json",
-    "data/yieldboost_options_target.json",
-    "data/event_calendar_known.json",
-    "data/event_calendar_inferred.json",
-    "data/event_calendar_combined.json"
+    "data/nav_forecasts/_latest.json",
+    "data/underlying_intraday_spot.json",
+    "data/underlying_intraday_volume.json",
+    "data/letf_rebalance_flows_intraday_latest.json",
+    "data/corporate_actions.json"
   ],
   "findings": [
     {
       "severity": "warn",
       "code": "stale_return_baseline_suppressed",
       "artifact": "data/underlying_intraday_spot.json",
-      "detail": "182/959 symbols have no metrics row for the previous session 2026-12-28 (worst AAPB 4d behind); their return was correctly withheld, but the metrics tail for them is not advancing",
+      "detail": "182/960 symbols have no metrics row for the previous session 2026-12-28 (worst AAPB 4d behind); their return was correctly withheld, but the metrics tail for them is not advancing",
       "observed": 182
+    },
+    {
+      "severity": "quarantine",
+      "code": "return_outlier",
+      "artifact": "data/underlying_intraday_spot.json",
+      "detail": "GLX moved -24.7% intraday (MAD z=9.3) with no declared split and no leverage corroboration \u2014 suspected bad quote",
+      "ticker": "GLX",
+      "observed": -0.2467,
+      "threshold": 0.2
+    },
+    {
+      "severity": "quarantine",
+      "code": "return_outlier",
+      "artifact": "data/underlying_intraday_spot.json",
+      "detail": "MHX moved -20.8% intraday (MAD z=7.7) with no declared split and no leverage corroboration \u2014 suspected bad quote",
+      "ticker": "MHX",
+      "observed": -0.2079,
+      "threshold": 0.2
+    },
+    {
+      "severity": "quarantine",
+      "code": "return_outlier",
+      "artifact": "data/underlying_intraday_spot.json",
+      "detail": "MSTC moved -22.1% intraday (MAD z=8.3) with no declared split and no leverage corroboration \u2014 suspected bad quote",
+      "ticker": "MSTC",
+      "observed": -0.2213,
+      "threshold": 0.2
+    },
+    {
+      "severity": "quarantine",
+      "code": "return_outlier",
+      "artifact": "data/underlying_intraday_spot.json",
+      "detail": "ONTX moved -22.7% intraday (MAD z=8.5) with no declared split and no leverage corroboration \u2014 suspected bad quote",
+      "ticker": "ONTX",
+      "observed": -0.2269,
+      "threshold": 0.2
+    },
+    {
+      "severity": "quarantine",
+      "code": "return_outlier",
+      "artifact": "data/underlying_intraday_spot.json",
+      "detail": "TEMC moved -21.1% intraday (MAD z=7.8) with no declared split and no leverage corroboration \u2014 suspected bad quote",
+      "ticker": "TEMC",
+      "observed": -0.2108,
+      "threshold": 0.2
     }
   ]
 }
