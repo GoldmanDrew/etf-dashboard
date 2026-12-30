@@ -1,34 +1,49 @@
 {
   "schema_v": 1,
-  "build_time": "2026-12-30T20:23:06.485600Z",
-  "mode": "sweep",
-  "task": null,
-  "verdict": "warn",
+  "build_time": "2026-12-30T23:16:57.018089Z",
+  "mode": "gate",
+  "task": "nav",
+  "verdict": "quarantine",
   "stats": {
-    "checked_files": 10,
+    "checked_files": 14,
     "block": 0,
-    "quarantine": 0,
-    "warn": 1
+    "quarantine": 2,
+    "warn": 0
   },
   "checked": [
-    "data/dashboard_data.json",
-    "data/borrow_history.json",
-    "data/options_cache.json",
-    "data/vrp_live.json",
-    "data/vrp_health.json",
     "data/nav_forecasts/_latest.json",
+    "data/nav_forecasts/snapshots",
+    "data/ci_state.json",
     "data/underlying_intraday_spot.json",
     "data/underlying_intraday_volume.json",
     "data/letf_rebalance_flows_intraday_latest.json",
-    "data/corporate_actions.json"
+    "data/options_cache.json",
+    "data/vrp_live.json",
+    "data/vrp_health.json",
+    "data/yieldboost_put_spreads_latest.json",
+    "data/yieldboost_options_target.json",
+    "data/event_calendar_known.json",
+    "data/event_calendar_inferred.json",
+    "data/event_calendar_combined.json"
   ],
   "findings": [
     {
-      "severity": "warn",
-      "code": "stale_return_baseline_suppressed",
+      "severity": "quarantine",
+      "code": "return_outlier",
       "artifact": "data/underlying_intraday_spot.json",
-      "detail": "959/960 symbols have no metrics row for the previous session 2026-12-29 (worst AAL 1d behind); their return was correctly withheld, but the metrics tail for them is not advancing",
-      "observed": 959
+      "detail": "COZX moved -33.0% intraday (MAD z=14.0) with no declared split and no leverage corroboration \u2014 suspected bad quote",
+      "ticker": "COZX",
+      "observed": -0.3303,
+      "threshold": 0.2
+    },
+    {
+      "severity": "quarantine",
+      "code": "return_outlier",
+      "artifact": "data/underlying_intraday_spot.json",
+      "detail": "ETNG moved -20.1% intraday (MAD z=8.3) with no declared split and no leverage corroboration \u2014 suspected bad quote",
+      "ticker": "ETNG",
+      "observed": -0.2014,
+      "threshold": 0.2
     }
   ]
 }
