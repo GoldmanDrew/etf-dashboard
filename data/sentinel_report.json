@@ -1,63 +1,19 @@
 {
   "schema_v": 1,
-  "build_time": "2026-12-29T23:50:30.681441Z",
-  "mode": "sweep",
-  "task": null,
-  "verdict": "quarantine",
+  "build_time": "2026-12-30T03:03:53.442202Z",
+  "mode": "gate",
+  "task": "borrow",
+  "verdict": "pass",
   "stats": {
-    "checked_files": 10,
+    "checked_files": 3,
     "block": 0,
-    "quarantine": 4,
+    "quarantine": 0,
     "warn": 0
   },
   "checked": [
     "data/dashboard_data.json",
     "data/borrow_history.json",
-    "data/options_cache.json",
-    "data/vrp_live.json",
-    "data/vrp_health.json",
-    "data/nav_forecasts/_latest.json",
-    "data/underlying_intraday_spot.json",
-    "data/underlying_intraday_volume.json",
-    "data/letf_rebalance_flows_intraday_latest.json",
-    "data/corporate_actions.json"
+    "data/ci_state.json"
   ],
-  "findings": [
-    {
-      "severity": "quarantine",
-      "code": "return_outlier",
-      "artifact": "data/underlying_intraday_spot.json",
-      "detail": "BNMC moved -22.7% intraday (MAD z=8.5) with no declared split and no leverage corroboration \u2014 suspected bad quote",
-      "ticker": "BNMC",
-      "observed": -0.2274,
-      "threshold": 0.2
-    },
-    {
-      "severity": "quarantine",
-      "code": "return_outlier",
-      "artifact": "data/underlying_intraday_spot.json",
-      "detail": "CIR moved -20.9% intraday (MAD z=7.8) with no declared split and no leverage corroboration \u2014 suspected bad quote",
-      "ticker": "CIR",
-      "observed": -0.2095,
-      "threshold": 0.2
-    },
-    {
-      "severity": "quarantine",
-      "code": "return_outlier",
-      "artifact": "data/underlying_intraday_spot.json",
-      "detail": "GLX moved -25.2% intraday (MAD z=9.5) with no declared split and no leverage corroboration \u2014 suspected bad quote",
-      "ticker": "GLX",
-      "observed": -0.2522,
-      "threshold": 0.2
-    },
-    {
-      "severity": "quarantine",
-      "code": "return_outlier",
-      "artifact": "data/underlying_intraday_spot.json",
-      "detail": "MHX moved -22.0% intraday (MAD z=8.2) with no declared split and no leverage corroboration \u2014 suspected bad quote",
-      "ticker": "MHX",
-      "observed": -0.2199,
-      "threshold": 0.2
-    }
-  ]
+  "findings": []
 }
